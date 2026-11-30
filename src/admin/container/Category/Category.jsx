@@ -489,7 +489,7 @@ function Category(props) {
         <Box>
             <h2>Category Admin</h2>
             <React.Fragment>
-                <Button variant="outlined" onClick={handleClickOpen} sx={{ mr: 2 }}>
+                <Button variant="outlined" onClick={handleClickOpen} sx={{ mr: 2, height: '56px' }}>
                     Add Category
                 </Button>
 
@@ -503,11 +503,11 @@ function Category(props) {
                     id="outlined-multiline-flexible"
                     label="Search"
                     multiline
-                    maxRows={4}
+                    maxRows={3}
                     onChange={(e) => setSearch(e.target.value)}
                 />
 
-                <Button variant="outlined" sx={{ ml: 2 }} onClick={searchByName}>
+                <Button variant="outlined" sx={{ ml: 2, height: '56px'}} onClick={searchByName}>
                     Search
                 </Button>
 

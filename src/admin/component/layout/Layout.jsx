@@ -160,7 +160,7 @@ export default function Layout({ children }) {
             LMS Admin Panel
           </Typography>
 
-          <IconButton onClick={()=> myTheme?.changTheme( myTheme?.theme )}  sx={{ display:'flex',justifyContent: "flex-end" }}>
+          <IconButton onClick={()=> myTheme?.changTheme( myTheme?.theme )}  sx={{ marginLeft: 'auto' }}>
             {
               myTheme.theme === 'dark' ? <LightModeIcon /> : <DarkModeIcon />
             }
