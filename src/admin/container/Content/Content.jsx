@@ -61,7 +61,7 @@ function Content(props) {
         dispatch(fetchSection());
     }, [dispatch]);
 
-    // -------------------------------------------- Dialog -----------------------------------
+
 
     const handleClickOpen = () => {
         setRtkUpdate({});
@@ -90,7 +90,7 @@ function Content(props) {
         content_file: mixed().required("Please select video")
     });
 
-    // -------------------------------------------- Edit -----------------------------------
+   
 
     const handleEdit = (row) => {
 
@@ -112,7 +112,7 @@ function Content(props) {
         setOpen(true);
     };
 
-    // -------------------------------------------- Filter Course & Section -----------------------------------
+   
 
     const filterCourse = (c_id) => {
 
@@ -135,7 +135,7 @@ function Content(props) {
         setSelectSec(selectSection || []);
     };
 
-    // -------------------------------------------- Type -----------------------------------
+   
 
     const Type = [
         { value: '', label: 'Select Type' },
@@ -143,7 +143,7 @@ function Content(props) {
         { value: 'Paid', label: 'Paid' }
     ];
 
-    // -------------------------------------------- DataGrid Columns -----------------------------------
+
 
     const columns = [
 
@@ -266,7 +266,6 @@ function Content(props) {
 
     ];
 
-    // -------------------------------------------- Return -----------------------------------
 
     return (
         <Formik

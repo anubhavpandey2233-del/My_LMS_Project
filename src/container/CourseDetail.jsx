@@ -1,5 +1,5 @@
 
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { fetchCourses } from "../redux/slice/course.slice";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
@@ -8,9 +8,16 @@ import { fetchSection } from "../redux/slice/section.slice";
 import Accordion from 'react-bootstrap/Accordion';
 import { ThemeContext } from "../context/reducer/ThemeContext";
 import { useGetAllContentQuery } from "../redux/api/content.api";
+import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 
 
 function CourseDetail() {
+
+    const [playVideo, setPlayvideo] = useState(false)
+    const [vid, setVid] = useState(null)
+
     const courseData = useSelector(state => state.course)
     console.log(courseData);
 
@@ -50,18 +57,37 @@ function CourseDetail() {
 
 
     const cData = contentData?.data?.filter((v) => v.course_id === id)
+    console.log("cData", cData);
 
-    const selectedContent=contentData?.data?.find(v=>v.course_id===id)
-    console.log("selectedContent",selectedContent);
+
+    const selectedContent = contentData?.data?.find(v => v.course_id === id)
+    console.log("selectedContent", selectedContent);
 
 
     // -------------------------------RTK QUERY END----------------------------
 
     console.log("Selected Course:", selectedCourse);
 
+    const handleVideo = (data) => {
+
+        setVid(data)
+        setPlayvideo(!playVideo)
+
+        if (playVideo) {
+            setVid(null)
+        } else {
+            setVid(data)
+        }
+
+        console.log("data", data)
+
+    }
+
+    console.log("playVideo", playVideo, vid);
+
 
     return (
-        <main>levelExperienced
+        <main>
 
             {/* ================= HERO SECTION ================= */}
             <section className="bg-light py-5">
@@ -311,31 +337,57 @@ function CourseDetail() {
                                 </h2>
 
                                 {
-                                    sData?.map((v, i) => (
+                                    sData?.map((v, i) => {
 
-
-                                        <Accordion className={theme.theme === 'dark' ? `bodyBG` : ''}>
-                                            <Accordion.Item eventKey={i} className={theme.theme === 'dark' ? `bodyBG` : ''}>
-
-                                                <Accordion.Header className={theme.theme === 'dark' ? `bodyBG` : ''}>{v.name}</Accordion.Header>
-
-                                                {/* {
-                                                    cData?.map((v, i) => ( */}
-                                                        <Accordion.Body className={theme.theme === 'dark' ? `bodyBG` : ''}>
-                                                            {selectedContent?.name}
-                                                        </Accordion.Body>
-                                                    {/* ))
-                                                } */}
+                                        const selectcontent = cData?.filter(v1 => v1.section_id == v._id)
+                                        console.log("selectcontent", selectcontent);
 
 
 
+                                        return (
+                                            <Accordion className={theme.theme === 'dark' ? `bodyBG` : ''}>
+                                                <Accordion.Item eventKey={i} className={theme.theme === 'dark' ? `bodyBG` : ''}>
 
-                                            </Accordion.Item>
-
-                                        </Accordion>
+                                                    <Accordion.Header className={theme.theme === 'dark' ? `bodyBG` : ''}>{v.name}</Accordion.Header>
 
 
-                                    ))
+                                                    <Accordion.Body className={theme.theme === 'dark' ? `bodyBG` : ''}>
+                                                        {
+                                                            selectcontent?.map((v2) => (
+                                                                <>
+                                                                    <div style={{ display: "flex" }}>
+                                                                        {v2?.name}
+
+
+
+                                                                        <Stack spacing={2} direction="row" sx={{ marginLeft: 'auto' }}>
+                                                                            <Button variant="outlined" onClick={() => handleVideo(v2?._id)}> Preview<RemoveRedEyeIcon /></Button>
+                                                                        </Stack>
+
+
+                                                                    </div>
+                                                                    {
+                                                                        playVideo && vid == v2?._id ?
+                                                                            <video width={400} controls>
+                                                                                <source src={IMAGE_URL + v2?.content_file} type="video/mp4" />
+                                                                                Your browser does not support HTML video.
+                                                                            </video>
+                                                                            : ''
+
+
+                                                                    }
+
+                                                                </>
+                                                            ))
+                                                        }
+                                                    </Accordion.Body>
+
+                                                </Accordion.Item>
+
+                                            </Accordion>
+                                        )
+
+                                    })
 
                                 }
 

@@ -57,7 +57,7 @@ function Header(props) {
                     {/* Main navbar START */}
                     <div className="navbar-collapse w-100 collapse" id="navbarCollapse">
                         {/* Nav category menu START */}
-                        <ul className="navbar-nav navbar-nav-scroll me-auto">
+                        <ul className={"navbar-nav navbar-nav-scroll me-auto"}>
                             {/* Nav item 1 Demos */}
                             <li className="nav-item dropdown dropdown-menu-shadow-stacked">
                                 <a className={theme.theme === 'dark' ? 'bodyBG nav-link bg-primary bg-opacity-10 rounded-3 text-primary px-3 py-3 py-xl-0' : `nav-link bg-primary bg-opacity-10 rounded-3 text-primary px-3 py-3 py-xl-0`} href="#" id="categoryMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i className={theme.theme === 'dark' ? ' bodyBG bi bi-ui-radios-grid me-2' : `bi bi-ui-radios-grid me-2`} /><span className={theme.theme === 'dark' ? 'bodyBG' : ``}>
@@ -636,7 +636,7 @@ function Header(props) {
                         <a className="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
                             <img className="avatar-img rounded-circle" src="assets/images/avatar/01.jpg" alt="avatar" />
                         </a>
-                        <ul className={theme.theme=='dark'?`bodyBG dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3`:"dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"} aria-labelledby="profileDropdown">
+                        <ul className={theme.theme == 'dark' ? `bodyBG dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3` : "dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3"} aria-labelledby="profileDropdown">
                             {/* Profile info */}
                             <li className="px-3">
                                 <div className="d-flex align-items-center">
