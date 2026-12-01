@@ -313,7 +313,7 @@ Page content START */}
                             {/* Pagination START */}
                             <Pagination className='mt-4 justify-content-center'>
 
-                                <Pagination.Prev  onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className={theme.theme == 'dark' ? `paginationText` : ''} />
+                                <Pagination.Prev onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className={theme.theme == 'dark' ? `paginationText` : ''} />
                                 {
                                     Array.from({ length: page }, (_, i) =>
 

@@ -1,7 +1,7 @@
 import React, { useContext, useEffect } from 'react';
 import { ThemeContext } from '../context/reducer/ThemeContext';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchCart } from '../redux/slice/cart.slice';
+import { deleteCart, fetchCart, fetchLoginUserCart } from '../redux/slice/cart.slice';
 import { fetchCategory } from '../redux/slice/category.slice';
 import { useGetAllCourseQuery } from '../redux/api/course.api';
 import { IMAGE_URL } from '../utills/url';
@@ -18,17 +18,23 @@ function Cart(props) {
     console.log("courseData", courseData);
 
 
+
+
     const dispatch = useDispatch()
 
     useEffect(() => {
         dispatch(fetchCart())
+        dispatch(fetchLoginUserCart('6b0d44e5907d0677828caa3d'))
         dispatch(fetchCategory());
+       
     }, [dispatch]);
 
-    const originalPrice = cartData?.cart?.[0]?.items?.reduce(
-        (accum, i) => accum + Number(i.price),
-        0
-    );
+    
+
+
+    const originalPrice = cartData?.cart?.items?.reduce((accum, i) => (accum + i.price), 0)
+    console.log("originalPrice", originalPrice);
+
 
     const discount = 0;
     const total = originalPrice - discount
@@ -88,42 +94,44 @@ Page content START */}
                                             {/* Table item */}
 
                                             {
-                                                cartData?.cart?.[0]?.items?.map(v => {
+                                                cartData?.cart?.items?.map(v => {
 
                                                     const course = courseData?.data?.find((v1) => v1._id === v.course_id);
                                                        console.log("Course Image:", course?.course_img);
 
                                                     return (
                                                         <tr>
-                                                            {/* Course item */}
+
                                                             <td>
                                                                 <div className="d-lg-flex align-items-center">
-                                                                    {/* Image */}
+
                                                                     <div className="w-100px w-md-80px mb-2 mb-md-0">
                                                                         <img src={IMAGE_URL + course?.course_img?.[0]
                                                                         } className="rounded" alt />
                                                                     </div>
-                                                                    {/* Title */}
+
                                                                     <h6 className="mb-0 ms-lg-3 mt-2 mt-lg-0">
                                                                         <a href="#">{course?.name}</a>
                                                                     </h6>
                                                                 </div>
                                                             </td>
-                                                            {/* Amount item */}
+
                                                             <td>
                                                                 <h5 className="text-success mb-0">${course?.fees}</h5>
                                                             </td>
-                                                            {/* Action item */}
+
                                                             <td>
-                                                                {/* <a href="#" className="btn btn-sm btn-success-soft px-2 me-1 mb-1 mb-md-0"><i className="far fa-fw fa-edit" /></a> */}
-                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0"><i className="fas fa-fw fa-times" /></button>
+
+                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0" onClick={()=>dispatch(deleteCart(v._id))}><i className="fas fa-fw fa-times" /></button>
+                                                              
                                                             </td>
+                                                            
                                                         </tr>
                                                     )
                                                 })
                                             }
 
-
+                                       
 
                                         </tbody>
                                     </table>

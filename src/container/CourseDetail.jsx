@@ -89,8 +89,11 @@ function CourseDetail() {
     const handleAddToCart = () => (
         dispatch(addCartItem(
             {
-                course_id: selectedCourse?._id,
-                price:selectedCourse?.fees
+                user_id: "6b0d44e5907d0677828caa3d",
+                items: {
+                    course_id: selectedCourse?._id,
+                    price: selectedCourse?.fees
+                }
             }
         ))
     )

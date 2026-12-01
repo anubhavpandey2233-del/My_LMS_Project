@@ -25,17 +25,33 @@ export const fetchCart = createAsyncThunk(
     }
 )
 
+
+export const fetchLoginUserCart = createAsyncThunk(
+    'cart/fetchLoginUserCart',
+    async (_id) => {
+        try {
+            const response = await axios.get(`${BASE_URL}cart/getLoginUserCart/${_id}`)
+
+            console.log("fetchLoginUserCart", response);
+
+            return response?.data?.data
+
+        } catch (error) {
+            console.log("Cart Fetch Error", error);
+
+        }
+    }
+)
+
+
 export const addCartItem = createAsyncThunk(
     'cart/addCart',
     async (data) => {
         console.log(data);
 
-        const fd = new FormData();
-        fd.append("course_id", data.course_id);
-        fd.append("price", data.price);
 
         try {
-            const response = await axios.post(BASE_URL + 'cart/addCart', fd);
+            const response = await axios.post(BASE_URL + 'cart/addCart', data);
 
             console.log("Add Cart Response", response);
             return response?.data?.data;
@@ -46,6 +62,29 @@ export const addCartItem = createAsyncThunk(
     }
 );
 
+export const deleteCart = createAsyncThunk(
+    'cart/deleteCart',
+    async (_id) => {
+
+        console.log(_id);
+
+        try {
+
+            const response = await axios.delete(`${BASE_URL}cart/deleteCart/${_id}`, { data: { user_id: '6b0d44e5907d0677828caa3d' } })
+
+            console.log("delete cart", response);
+
+            return response.data.data._id
+        } catch (error) {
+            console.log(error);
+
+        }
+
+    }
+)
+
+
+
 const cartSlice = createSlice({
     name: 'cart',
     initialState,
@@ -53,8 +92,14 @@ const cartSlice = createSlice({
         builder.addCase(fetchCart.fulfilled, (state, action) => {
             state.cart = action.payload
         })
-        builder.addCase(addCartItem.fulfilled,(state,action)=>{
+        builder.addCase(fetchLoginUserCart.fulfilled, (state, action) => {
+            state.cart = action.payload
+        })
+        builder.addCase(addCartItem.fulfilled, (state, action) => {
             state.cart.push(action.payload)
+        })
+        builder.addCase(deleteCart.fulfilled, (state, action) => {
+            state.cart = state.cart.filter((v) => v._id !== action.payload)
         })
     }
 })

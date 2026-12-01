@@ -336,10 +336,10 @@ function Courses(props) {
     // -------------------------------------------- Return -----------------------------------
 
     const { loading } = useDemoData({
-    dataSet: 'Commodity',
-    rowLength: 4,
-    maxColumns: 6,
-  });
+        dataSet: 'Commodity',
+        rowLength: 4,
+        maxColumns: 6,
+    });
 
 
     return (
@@ -509,11 +509,11 @@ function Courses(props) {
                             }}
 
                             slotProps={{
-          toolbar: {
-            printOptions: { disableToolbarButton: true },
-          },
-        }}
-        showToolbar
+                                toolbar: {
+                                    printOptions: { disableToolbarButton: true },
+                                },
+                            }}
+                            showToolbar
 
                             pageSizeOptions={[5]}
 
