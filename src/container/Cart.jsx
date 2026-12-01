@@ -1,10 +1,40 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { ThemeContext } from '../context/reducer/ThemeContext';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCart } from '../redux/slice/cart.slice';
+import { fetchCategory } from '../redux/slice/category.slice';
+import { useGetAllCourseQuery } from '../redux/api/course.api';
+import { IMAGE_URL } from '../utills/url';
 
 function Cart(props) {
 
-    const theme=useContext(ThemeContext)
-        console.log(theme);
+    const theme = useContext(ThemeContext)
+    console.log(theme);
+
+    const cartData = useSelector((state) => state.cart);
+    console.log("cartData", cartData);
+
+    const { data: courseData, isError: courseError, isLoading: courseLoading } = useGetAllCourseQuery();
+    console.log("courseData", courseData);
+
+
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        dispatch(fetchCart())
+        dispatch(fetchCategory());
+    }, [dispatch]);
+
+    const originalPrice = cartData?.cart?.[0]?.items?.reduce(
+        (accum, i) => accum + Number(i.price),
+        0
+    );
+
+    const discount = 0;
+    const total = originalPrice - discount
+
+    console.log("originalPrice", originalPrice);
+
 
     return (
         <main>
@@ -40,7 +70,7 @@ Page content START */}
                     <div className="row g-4 g-sm-5">
                         {/* Main content START */}
                         <div className="col-lg-8 mb-4 mb-sm-0">
-                            <div className={theme.theme=='dark'?`bodyBG card card-body p-4 shadow`:"card card-body p-4 shadow"}>
+                            <div className={theme.theme == 'dark' ? `bodyBG card card-body p-4 shadow` : "card card-body p-4 shadow"}>
                                 {/* Alert */}
                                 <div className="alert alert-danger alert-dismissible d-flex justify-content-between align-items-center fade show py-3 pe-2" role="alert">
                                     <div>
@@ -56,55 +86,45 @@ Page content START */}
                                         {/* Table body START */}
                                         <tbody className="border-top-0">
                                             {/* Table item */}
-                                            <tr>
-                                                {/* Course item */}
-                                                <td>
-                                                    <div className="d-lg-flex align-items-center">
-                                                        {/* Image */}
-                                                        <div className="w-100px w-md-80px mb-2 mb-md-0">
-                                                            <img src="assets/images/courses/4by3/08.jpg" className="rounded" alt />
-                                                        </div>
-                                                        {/* Title */}
-                                                        <h6 className="mb-0 ms-lg-3 mt-2 mt-lg-0">
-                                                            <a href="#">Building Scalable APIs with GraphQL</a>
-                                                        </h6>
-                                                    </div>
-                                                </td>
-                                                {/* Amount item */}
-                                                <td>
-                                                    <h5 className="text-success mb-0">$350</h5>
-                                                </td>
-                                                {/* Action item */}
-                                                <td>
-                                                    <a href="#" className="btn btn-sm btn-success-soft px-2 me-1 mb-1 mb-md-0"><i className="far fa-fw fa-edit" /></a>
-                                                    <button className="btn btn-sm btn-danger-soft px-2 mb-0"><i className="fas fa-fw fa-times" /></button>
-                                                </td>
-                                            </tr>
-                                            {/* Table item */}
-                                            <tr>
-                                                {/* Course item */}
-                                                <td>
-                                                    <div className="d-lg-flex align-items-center">
-                                                        {/* Image */}
-                                                        <div className="w-100px w-md-80px mb-2 mb-md-0">
-                                                            <img src="assets/images/courses/4by3/10.jpg" className="rounded" alt />
-                                                        </div>
-                                                        {/* Title */}
-                                                        <h6 className="mb-0 ms-lg-3 mt-2 mt-lg-0">
-                                                            <a href="#">Bootstrap 5 From Scratch</a>
-                                                        </h6>
-                                                    </div>
-                                                </td>
-                                                {/* Amount item */}
-                                                <td>
-                                                    <h5 className="text-success mb-0">$150</h5>
-                                                </td>
-                                                {/* Action item */}
-                                                <td>
-                                                    <a href="#" className="btn btn-sm btn-success-soft px-2 me-1 mb-1 mb-md-0"><i className="far fa-fw fa-edit" /></a>
-                                                    <button className="btn btn-sm btn-danger-soft px-2 mb-0"><i className="fas fa-fw fa-times" /></button>
-                                                </td>
-                                            </tr>
+
+                                            {
+                                                cartData?.cart?.[0]?.items?.map(v => {
+
+                                                    const course = courseData?.data?.find((v1) => v1._id === v.course_id);
+                                                       console.log("Course Image:", course?.course_img);
+
+                                                    return (
+                                                        <tr>
+                                                            {/* Course item */}
+                                                            <td>
+                                                                <div className="d-lg-flex align-items-center">
+                                                                    {/* Image */}
+                                                                    <div className="w-100px w-md-80px mb-2 mb-md-0">
+                                                                        <img src={IMAGE_URL + course?.course_img?.[0]
+                                                                        } className="rounded" alt />
+                                                                    </div>
+                                                                    {/* Title */}
+                                                                    <h6 className="mb-0 ms-lg-3 mt-2 mt-lg-0">
+                                                                        <a href="#">{course?.name}</a>
+                                                                    </h6>
+                                                                </div>
+                                                            </td>
+                                                            {/* Amount item */}
+                                                            <td>
+                                                                <h5 className="text-success mb-0">${course?.fees}</h5>
+                                                            </td>
+                                                            {/* Action item */}
+                                                            <td>
+                                                                {/* <a href="#" className="btn btn-sm btn-success-soft px-2 me-1 mb-1 mb-md-0"><i className="far fa-fw fa-edit" /></a> */}
+                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0"><i className="fas fa-fw fa-times" /></button>
+                                                            </td>
+                                                        </tr>
+                                                    )
+                                                })
+                                            }
+
+
+
                                         </tbody>
                                     </table>
                                 </div>
@@ -127,22 +147,22 @@ Page content START */}
                         {/* Right sidebar START */}
                         <div className="col-lg-4">
                             {/* Card total START */}
-                            <div className={theme.theme=='dark'?`bodyBG card card-body p-4 shadow`:"card card-body p-4 shadow"}>
+                            <div className={theme.theme == 'dark' ? `bodyBG card card-body p-4 shadow` : "card card-body p-4 shadow"}>
                                 {/* Title */}
                                 <h4 className="mb-3">Cart Total</h4>
                                 {/* Price and detail */}
                                 <ul className="list-group list-group-borderless mb-2">
                                     <li className="list-group-item px-0 d-flex justify-content-between">
                                         <span className="h6 fw-light mb-0">Original Price</span>
-                                        <span className="h6 fw-light mb-0 fw-bold">$500</span>
+                                        <span className="h6 fw-light mb-0 fw-bold">${originalPrice}</span>
                                     </li>
                                     <li className="list-group-item px-0 d-flex justify-content-between">
                                         <span className="h6 fw-light mb-0">Coupon Discount</span>
-                                        <span className="text-danger">-$20</span>
+                                        <span className="text-danger">-${discount}</span>
                                     </li>
                                     <li className="list-group-item px-0 d-flex justify-content-between">
                                         <span className="h5 mb-0">Total</span>
-                                        <span className="h5 mb-0">$480</span>
+                                        <span className="h5 mb-0">${total}</span>
                                     </li>
                                 </ul>
                                 {/* Button */}

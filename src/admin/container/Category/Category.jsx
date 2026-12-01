@@ -32,7 +32,7 @@ import PropTypes from 'prop-types';
 import Checkbox from '@mui/material/Checkbox';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import { visuallyHidden } from '@mui/utils';
-
+import { useDemoData } from '@mui/x-data-grid-generator';
 
 // function descendingComparator(a, b, orderBy) {
 //     if (b[orderBy] < a[orderBy]) {
@@ -482,6 +482,11 @@ function Category(props) {
         },
     ];
 
+    const { data, loading } = useDemoData({
+        dataSet: 'Commodity',
+        rowLength: 4,
+        maxColumns: 6,
+    });
 
 
     return (
@@ -507,7 +512,7 @@ function Category(props) {
                     onChange={(e) => setSearch(e.target.value)}
                 />
 
-                <Button variant="outlined" sx={{ ml: 2, height: '56px'}} onClick={searchByName}>
+                <Button variant="outlined" sx={{ ml: 2, height: '56px' }} onClick={searchByName}>
                     Search
                 </Button>
 
@@ -729,7 +734,13 @@ function Category(props) {
                         },
                     },
                 }}
-
+                loading={loading}
+                slotProps={{
+                    toolbar: {
+                        printOptions: { disableToolbarButton: true },
+                    },
+                }}
+                showToolbar
                 pageSizeOptions={[5, 10]}
                 checkboxSelection
                 getRowId={(row) => row._id}

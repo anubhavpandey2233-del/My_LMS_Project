@@ -23,6 +23,7 @@ import {
     fetchSection,
     updateSection
 } from '../../../redux/slice/section.slice';
+import { useDemoData } from '@mui/x-data-grid-generator';
 
 function Section() {
     const [open, setOpen] = useState(false);
@@ -33,6 +34,11 @@ function Section() {
     const sectionData = useSelector(state => state.section);
 
     const dispatch = useDispatch();
+     const { data, loading } = useDemoData({
+    dataSet: 'Commodity',
+    rowLength: 4,
+    maxColumns: 6,
+  });
 
     useEffect(() => {
         dispatch(fetchCategory());
@@ -326,6 +332,13 @@ function Section() {
                             }
                         }
                     }}
+                    loading={loading}
+        slotProps={{
+          toolbar: {
+            printOptions: { disableToolbarButton: true },
+          },
+        }}
+        showToolbar
                     pageSizeOptions={[5]}
                     checkboxSelection
                     disableRowSelectionOnClick

@@ -4,12 +4,14 @@ import courseReducer from "./slice/course.slice";
 import sectionReducer from "./slice/section.slice"
 import { courseApi } from "./api/course.api";
 import { contentApi } from "./api/content.api";
+import  cartReducer from "./slice/cart.slice"
 
 export const store = configureStore({
     reducer: {
         category: categoryReducer,
         course: courseReducer,
         section: sectionReducer,
+        cart:cartReducer,
         [courseApi.reducerPath]: courseApi.reducer,
         [contentApi.reducerPath]: contentApi.reducer,
 
@@ -18,8 +20,4 @@ export const store = configureStore({
         getDefaultMiddleware()
             .concat(courseApi.middleware)
             .concat(contentApi.middleware)
-
-
-
-
 });

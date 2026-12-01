@@ -2,7 +2,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { fetchCourses } from "../redux/slice/course.slice";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router";
+import { NavLink, useParams } from "react-router";
 import { IMAGE_URL } from "../utills/url";
 import { fetchSection } from "../redux/slice/section.slice";
 import Accordion from 'react-bootstrap/Accordion';
@@ -11,6 +11,9 @@ import { useGetAllContentQuery } from "../redux/api/content.api";
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { addCartItem } from "../redux/slice/cart.slice";
+import { selectClasses } from "@mui/material";
 
 
 function CourseDetail() {
@@ -26,8 +29,6 @@ function CourseDetail() {
 
     const sectionData = useSelector(state => state.section)
     console.log("sectionDatasectionData", sectionData.section);
-
-
 
 
     const { id } = useParams();
@@ -84,6 +85,15 @@ function CourseDetail() {
     }
 
     console.log("playVideo", playVideo, vid);
+
+    const handleAddToCart = () => (
+        dispatch(addCartItem(
+            {
+                course_id: selectedCourse?._id,
+                price:selectedCourse?.fees
+            }
+        ))
+    )
 
 
     return (
@@ -191,10 +201,12 @@ function CourseDetail() {
                                         Enroll Now
                                     </button>
 
-                                    <button className="btn btn-outline-primary w-100">
-                                        <i className="far fa-heart me-2" />
-                                        Add to Wishlist
-                                    </button>
+                                    <NavLink to={'/cart'}
+                                        onClick={() => handleAddToCart()}
+                                        className="btn btn-outline-primary w-100">
+
+                                        Add To Cart
+                                    </NavLink>
 
                                     {/* <hr className="my-4" /> */}
 
@@ -355,17 +367,26 @@ function CourseDetail() {
                                                         {
                                                             selectcontent?.map((v2) => (
                                                                 <>
+
+
                                                                     <div style={{ display: "flex" }}>
                                                                         {v2?.name}
 
-
-
                                                                         <Stack spacing={2} direction="row" sx={{ marginLeft: 'auto' }}>
-                                                                            <Button variant="outlined" onClick={() => handleVideo(v2?._id)}> Preview<RemoveRedEyeIcon /></Button>
+
+                                                                            {
+                                                                                v2?.type === 'free' || v2?.type === 'Free' ?
+                                                                                    <Button variant="outlined" onClick={() => handleVideo(v2?._id)}> Preview<RemoveRedEyeIcon /></Button>
+                                                                                    :
+                                                                                    <Button variant="outlined" style={{ marginTop: "10px" }}> Enroll For This Lesson<VisibilityOffIcon /></Button>
+                                                                            }
+
                                                                         </Stack>
 
-
                                                                     </div>
+
+
+
                                                                     {
                                                                         playVideo && vid == v2?._id ?
                                                                             <video width={400} controls>

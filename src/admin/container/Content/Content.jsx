@@ -23,6 +23,8 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
+import { useDemoData } from '@mui/x-data-grid-generator';
+
 
 function Content(props) {
 
@@ -49,6 +51,13 @@ function Content(props) {
         isError: contentError,
         isLoading: contentLoading
     } = useGetAllContentQuery();
+
+      const { loading } = useDemoData({
+    dataSet: 'Commodity',
+    rowLength: 4,
+    maxColumns: 6,
+  });
+
 
     const [addContentData] = useAddContentMutation();
     const [deleteContentData] = useDeleteContentMutation();
@@ -426,6 +435,13 @@ function Content(props) {
                                 }
                             }
                         }}
+                        loading={loading}
+        slotProps={{
+          toolbar: {
+            printOptions: { disableToolbarButton: true },
+          },
+        }}
+        showToolbar
                         pageSizeOptions={[5]}
                         checkboxSelection
                         getRowId={(row) => row._id}

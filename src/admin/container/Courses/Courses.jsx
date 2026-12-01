@@ -21,6 +21,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
+import { useDemoData } from '@mui/x-data-grid-generator';
 
 function Courses(props) {
 
@@ -334,6 +335,13 @@ function Courses(props) {
 
     // -------------------------------------------- Return -----------------------------------
 
+    const { loading } = useDemoData({
+    dataSet: 'Commodity',
+    rowLength: 4,
+    maxColumns: 6,
+  });
+
+
     return (
 
         <div>
@@ -499,6 +507,13 @@ function Courses(props) {
                                     }
                                 }
                             }}
+
+                            slotProps={{
+          toolbar: {
+            printOptions: { disableToolbarButton: true },
+          },
+        }}
+        showToolbar
 
                             pageSizeOptions={[5]}
 
