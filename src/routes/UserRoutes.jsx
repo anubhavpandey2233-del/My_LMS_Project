@@ -12,6 +12,7 @@ import Wishlist from '../container/Wishlist';
 import Checkout from '../container/Checkout';
 import Faqs from '../container/Faqs';
 import CourseDetail from '../container/CourseDetail';
+import Chat from '../container/Chat';
 
 function UserRoutes(props) {
     const theme = useContext(ThemeContext)
@@ -29,6 +30,7 @@ function UserRoutes(props) {
                 <Route path='/course-detail/:id' element={<CourseDetail/>}/>
                 <Route path='/faqs' element={<Faqs />} />
                 <Route path='/contact' element={<Contact />} />
+                <Route path='/socket' element={<Chat/>}/>
             </Routes>
             <Footer />
         </div>

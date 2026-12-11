@@ -1,0 +1,54 @@
+import React, { useMemo, useState } from 'react';
+import { io, Socket } from 'socket.io-client';
+
+function Chat(props) {
+
+    const [to, setTo] = useState('')
+    const [message, setMessage] = useState('')
+
+    const socket = useMemo(() => io("http://localhost:5000"), [])
+
+    socket.on("connect", () => {
+        console.log("socket id", socket?.id);
+
+    })
+
+    socket.on("message", (msg) => {
+        console.log("socket", msg);
+
+    })
+
+    socket.on("reciver_msg", (msg) => {
+        console.log("socket", msg);
+
+    })
+
+    const handleSubmit = () => {
+        event.preventDefault()
+        socket.emit("send_msg", { to, message })
+    }
+
+    return (
+        <>
+            <form action="" onSubmit={handleSubmit}>
+                <input type="text"
+                    name='to'
+                    placeholder='please enter reciever Id'
+                    onChange={(e) => setTo(e.target.value)}
+                />
+                <br />
+                <br />
+                <input type="text"
+                    name='to'
+                    placeholder='please enter reciever Id'
+                    onChange={(e) => setMessage(e.target.value)}
+                />
+                <br />
+                <br />
+                <button type='submit'>Submit</button>
+            </form>
+        </>
+    );
+}
+
+export default Chat;
