@@ -34,177 +34,6 @@ import TableSortLabel from '@mui/material/TableSortLabel';
 import { visuallyHidden } from '@mui/utils';
 import { useDemoData } from '@mui/x-data-grid-generator';
 
-// function descendingComparator(a, b, orderBy) {
-//     if (b[orderBy] < a[orderBy]) {
-//         return -1;
-//     }
-//     if (b[orderBy] > a[orderBy]) {
-//         return 1;
-//     }
-//     return 0;
-// }
-
-// function getComparator(order, orderBy) {
-//     return order === 'desc'
-//         ? (a, b) => descendingComparator(a, b, orderBy)
-//         : (a, b) => -descendingComparator(a, b, orderBy);
-// }
-
-// const headCells = [
-//     {
-//         id: 'category_ic',
-//         numeric: false,
-//         disablePadding: true,
-//         label: 'Category',
-//     },
-//     {
-//         id: 'name',
-//         numeric: false,
-//         disablePadding: true,
-//         label: 'Name',
-//     },
-//     {
-//         id: 'description',
-//         numeric: false,
-//         disablePadding: true,
-//         label: 'Description',
-//     },
-//     {
-//         id: 'file',
-//         numeric: false,
-//         disablePadding: true,
-//         label: 'File',
-//     },
-//     {
-//         id: 'Action',
-//         numeric: false,
-//         disablePadding: true,
-//         label: 'Action',
-//     },
-// ];
-
-// function EnhancedTableHead(props) {
-//     const { onSelectAllClick, order, orderBy, numSelected, rowCount, onRequestSort } =
-//         props;
-//     const createSortHandler = (property) => (event) => {
-//         onRequestSort(event, property);
-//     };
-
-//     return (
-//         <TableHead>
-//             <TableRow>
-//                 {/* <TableCell padding="checkbox">
-//                     <Checkbox
-//                         color="primary"
-//                         indeterminate={numSelected > 0 && numSelected < rowCount}
-//                         checked={rowCount > 0 && numSelected === rowCount}
-//                         onChange={onSelectAllClick}
-//                         slotProps={{
-//                             input: { 'aria-label': 'select all desserts' },
-//                         }}
-//                     />
-//                 </TableCell> */}
-//                 {headCells.map((headCell) => (
-//                     <TableCell
-//                         key={headCell.id}
-//                         align={headCell.numeric ? 'right' : 'left'}
-//                         padding={headCell.disablePadding ? 'none' : 'normal'}
-//                         sortDirection={orderBy === headCell.id ? order : false}
-//                     >
-//                         <TableSortLabel
-//                             active={orderBy === headCell.id}
-//                             direction={orderBy === headCell.id ? order : 'asc'}
-//                             onClick={createSortHandler(headCell.id)}
-//                         >
-//                             {headCell.label}
-//                             {orderBy === headCell.id ? (
-//                                 <Box component="span" sx={visuallyHidden}>
-//                                     {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-//                                 </Box>
-//                             ) : null}
-//                         </TableSortLabel>
-//                     </TableCell>
-//                 ))}
-//             </TableRow>
-//         </TableHead>
-//     );
-// }
-
-// EnhancedTableHead.propTypes = {
-//     numSelected: PropTypes.number.isRequired,
-//     onRequestSort: PropTypes.func.isRequired,
-//     onSelectAllClick: PropTypes.func.isRequired,
-//     order: PropTypes.oneOf(['asc', 'desc']).isRequired,
-//     orderBy: PropTypes.string.isRequired,
-//     rowCount: PropTypes.number.isRequired,
-// };
-
-// EnhancedTableHead.propTypes = {
-//     numSelected: PropTypes.number.isRequired,
-//     onRequestSort: PropTypes.func.isRequired,
-//     onSelectAllClick: PropTypes.func.isRequired,
-//     order: PropTypes.oneOf(['asc', 'desc']).isRequired,
-//     orderBy: PropTypes.string.isRequired,
-//     rowCount: PropTypes.number.isRequired,
-// };
-
-// function EnhancedTableToolbar(props) {
-//     const { numSelected } = props;
-//     return (
-//         <Toolbar
-//             sx={[
-//                 {
-//                     pl: { sm: 2 },
-//                     pr: { xs: 1, sm: 1 },
-//                 },
-//                 numSelected > 0 && {
-//                     bgcolor: (theme) =>
-//                         alpha(theme.palette.primary.main, theme.palette.action.activatedOpacity),
-//                 },
-//             ]}
-//         >
-//             {numSelected > 0 ? (
-//                 <Typography
-//                     variant="subtitle1"
-//                     component="div"
-//                     sx={{
-//                         color: 'inherit',
-//                         flex: '1 1 100%',
-//                     }}
-//                 >
-//                     {numSelected} selected
-//                 </Typography>
-//             ) : (
-//                 <Typography
-//                     sx={{ flex: '1 1 100%' }}
-//                     variant="h6"
-//                     id="tableTitle"
-//                     component="div"
-//                 >
-//                     Nutrition
-//                 </Typography>
-//             )}
-//             {numSelected > 0 ? (
-//                 <Tooltip title="Delete">
-//                     <IconButton>
-//                         <DeleteIcon />
-//                     </IconButton>
-//                 </Tooltip>
-//             ) : (
-//                 <Tooltip title="Filter list">
-//                     <IconButton>
-//                         <FilterListIcon />
-//                     </IconButton>
-//                 </Tooltip>
-//             )}
-//         </Toolbar>
-//     );
-// }
-
-// EnhancedTableToolbar.propTypes = {
-//     numSelected: PropTypes.number.isRequired,
-// };
-
 
 function Category(props) {
 
@@ -241,22 +70,22 @@ function Category(props) {
     let categorySchema = object({
         name: string().required("Please enter name..."),
         description: string().required("Please enter descrtiption..."),
-        category_img: mixed()
-            .test("profileImg", "Plese select only .png,.jpg,jpeg files", function (val) {
-                const fileType = ["image/jpg", "image/jpeg", "image/png"]
+        // category_img: mixed()
+        //     .test("profileImg", "Plese select only .png,.jpg,jpeg files", function (val) {
+        //         const fileType = ["image/jpg", "image/jpeg", "image/png"]
 
-                console.log(val.type);
+        //         console.log(val.type);
 
 
-                return val?.every((v) => fileType.includes(v.type))
+        //         return val?.every((v) => fileType.includes(v.type))
 
-                // return fileType?.includes(val?.type)
-                // console.log(val);
+        //         // return fileType?.includes(val?.type)
+        //         // console.log(val);
 
-            })
-            .test("profileImg", "Plese select files under 2MB", function (val) {
-                return val?.every((v) => v.size < 2 * 1024 * 1024)
-            }),
+        //     })
+        //     .test("profileImg", "Plese select files under 2MB", function (val) {
+        //         return val?.every((v) => v.size < 2 * 1024 * 1024)
+        //     }),
     })
 
 
@@ -349,7 +178,7 @@ function Category(props) {
     }
 
 
-    const paginationModel = { page: 0, pageSize: 5 };
+    const paginationModel = { page: 0, pageSize: 10 };
 
     const [order, setOrder] = React.useState('asc');
     const [orderBy, setOrderBy] = React.useState('calories');
@@ -358,66 +187,7 @@ function Category(props) {
     const [dense, setDense] = React.useState(false);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
-    // const handleRequestSort = (event, property) => {
-    //     const isAsc = orderBy === property && order === 'asc';
-    //     setOrder(isAsc ? 'desc' : 'asc');
-    //     setOrderBy(property);
-    // };
-
-    // const handleSelectAllClick = (event) => {
-    //     if (event.target.checked) {
-    //         const newSelected = categoryData?.category?.map((n) => n.id);
-    //         setSelected(newSelected);
-    //         return;
-    //     }
-    //     setSelected([]);
-    // };
-
-    // const handleClick = (event, id) => {
-    //     const selectedIndex = selected.indexOf(id);
-    //     let newSelected = [];
-
-    //     if (selectedIndex === -1) {
-    //         newSelected = newSelected.concat(selected, id);
-    //     } else if (selectedIndex === 0) {
-    //         newSelected = newSelected.concat(selected.slice(1));
-    //     } else if (selectedIndex === selected.length - 1) {
-    //         newSelected = newSelected.concat(selected.slice(0, -1));
-    //     } else if (selectedIndex > 0) {
-    //         newSelected = newSelected.concat(
-    //             selected.slice(0, selectedIndex),
-    //             selected.slice(selectedIndex + 1),
-    //         );
-    //     }
-    //     setSelected(newSelected);
-    // };
-
-    // const handleChangePage = (event, newPage) => {
-    //     setPage(newPage);
-    // };
-
-    // const handleChangeRowsPerPage = (event) => {
-    //     setRowsPerPage(parseInt(event.target.value, 10));
-    //     setPage(0);
-    // };
-
-    // const handleChangeDense = (event) => {
-    //     setDense(event.target.checked);
-    // };
-
-    // // Avoid a layout jump when reaching the last page with empty rows.
-    // const emptyRows =
-    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - categoryData?.category?.length) : 0;
-
-    // const visibleRows = React.useMemo(
-    //     () =>
-    //         [...categoryData?.category]
-    //             .sort(getComparator(order, orderBy))
-    //             .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    //     [order, orderBy, page, rowsPerPage],
-    // );
-
-
+    
     const columns = [
         {
             field: 'parent_category_id', headerName: 'Parent Category', width: 200,
@@ -494,7 +264,7 @@ function Category(props) {
         <Box>
             <h2>Category Admin</h2>
             <React.Fragment>
-                <Button variant="outlined" onClick={handleClickOpen} sx={{ mr: 2, height: '56px' }}>
+                <Button variant="outlined" onClick={handleClickOpen} sx={{ display: 'block', marginLeft: 'auto', mb: 2 }}>
                     Add Category
                 </Button>
 
@@ -504,7 +274,7 @@ function Category(props) {
 
                 /> */}
 
-                <TextField
+                {/* <TextField
                     id="outlined-multiline-flexible"
                     label="Search"
                     multiline
@@ -514,7 +284,7 @@ function Category(props) {
 
                 <Button variant="outlined" sx={{ ml: 2, height: '56px' }} onClick={searchByName}>
                     Search
-                </Button>
+                </Button> */}
 
                 <Dialog open={open} onClose={handleClose}>
                     <DialogTitle>Category</DialogTitle>
@@ -620,7 +390,7 @@ function Category(props) {
                                         typeof v == 'object' ?
                                             <img src={URL.createObjectURL(v)} width={'50px'} height={'50px'} />
                                             :
-                                            <img src={IMAGE_URL + v} width={'50px'} height={'50px'} />
+                                            <img src={IMAGE_URL+v?.[0]} width={'50px'} height={'50px'} />
 
                                     ))
                                     : null
@@ -639,90 +409,6 @@ function Category(props) {
             </React.Fragment>
 
 
-            {/* <TableContainer component={Paper}>
-                <Table sx={{ minWidth: 650, mt: 5 }} size="small" aria-label="a dense table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell>Parent Category</TableCell>
-                            <TableCell>Name</TableCell>
-                            <TableCell align="center">Description</TableCell>
-                            <TableCell align="center">File</TableCell>
-                            <TableCell align="right">Action</TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <EnhancedTableHead
-                        numSelected={selected.length}
-                        order={order}
-                        orderBy={orderBy}
-                        onSelectAllClick={handleSelectAllClick}
-                        onRequestSort={handleRequestSort}
-                        rowCount={categoryData?.category?.length}
-                    />
-                    <TableBody>
-                        {visibleRows?.map((row, i) => (
-                            <TableRow
-                                key={i}
-                                sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                            >
-                                
-                                <TableCell align="left">
-                                    {
-                                        categoryData?.category?.find((v) => v?._id === row?.parent_category_id)?.name
-                                    }
-                                </TableCell>
-
-                                <TableCell component="th" scope="row">
-                                    {row?.name}
-                                </TableCell>
-
-                                <TableCell align="left">
-                                    {row?.description}
-                                </TableCell>
-
-                                <TableCell align="left">
-                                    {row?.category_img?.map((v, index) => (
-                                        <img
-                                            key={index}
-                                            src={IMAGE_URL + v}
-                                            width="50px"
-                                            height="50px"
-                                            alt={row?.name}
-                                        />
-                                    ))}
-                                </TableCell>
-
-                                <TableCell align="left">
-                                    <IconButton
-                                        aria-label="delete"
-                                        onClick={() => dispatch(deleteCategory(row))}
-                                    >
-                                        <DeleteIcon />
-                                    </IconButton>
-
-                                    <IconButton
-                                        aria-label="edit"
-                                        onClick={() => handleEdit(row)}
-                                    >
-                                        <EditIcon />
-                                    </IconButton>
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </TableContainer> */}
-
-            {/* <TablePagination
-                rowsPerPageOptions={[5, 10, 15]}
-                component="div"
-                count={categoryData.category.length}
-                rowsPerPage={rowsPerPage}
-                page={page}
-                onPageChange={handleChangePage}
-                onRowsPerPageChange={handleChangeRowsPerPage}
-            /> */}
-
-
 
             <DataGrid
                 rows={categoryData.category}
@@ -730,7 +416,7 @@ function Category(props) {
                 initialState={{
                     pagination: {
                         paginationModel: {
-                            pageSize: 5,
+                            pageSize: 10,
                         },
                     },
                 }}
@@ -741,7 +427,7 @@ function Category(props) {
                     },
                 }}
                 showToolbar
-                pageSizeOptions={[5, 10]}
+                pageSizeOptions={[10, 20]}
                 checkboxSelection
                 getRowId={(row) => row._id}
                 sx={{ border: 0 }}

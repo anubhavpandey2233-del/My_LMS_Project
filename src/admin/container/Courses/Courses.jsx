@@ -395,7 +395,7 @@ function Courses(props) {
                         <Button
                             variant="outlined"
                             onClick={handleClickOpen}
-                            sx={{ mb: 2 }}
+                            sx={{ display: 'block', marginLeft: 'auto' ,mb:2}}
                         >
                             Add Course
                         </Button>
@@ -503,7 +503,7 @@ function Courses(props) {
                             initialState={{
                                 pagination: {
                                     paginationModel: {
-                                        pageSize: 5
+                                        pageSize: 10
                                     }
                                 }
                             }}
@@ -515,7 +515,7 @@ function Courses(props) {
                             }}
                             showToolbar
 
-                            pageSizeOptions={[5]}
+                             pageSizeOptions={[10, 20]}
 
                             checkboxSelection
 

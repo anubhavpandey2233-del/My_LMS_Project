@@ -34,11 +34,11 @@ function Section() {
     const sectionData = useSelector(state => state.section);
 
     const dispatch = useDispatch();
-     const { data, loading } = useDemoData({
-    dataSet: 'Commodity',
-    rowLength: 4,
-    maxColumns: 6,
-  });
+    const { data, loading } = useDemoData({
+        dataSet: 'Commodity',
+        rowLength: 4,
+        maxColumns: 6,
+    });
 
     useEffect(() => {
         dispatch(fetchCategory());
@@ -202,7 +202,7 @@ function Section() {
             <Button
                 variant="outlined"
                 onClick={handleClickOpen}
-                sx={{ mb: 2 }}
+                sx={{ display: 'block', marginLeft: 'auto', mb: 2 }}
             >
                 Add Section
             </Button>
@@ -328,18 +328,18 @@ function Section() {
                     initialState={{
                         pagination: {
                             paginationModel: {
-                                pageSize: 5
+                                pageSize: 10
                             }
                         }
                     }}
                     loading={loading}
-        slotProps={{
-          toolbar: {
-            printOptions: { disableToolbarButton: true },
-          },
-        }}
-        showToolbar
-                    pageSizeOptions={[5]}
+                    slotProps={{
+                        toolbar: {
+                            printOptions: { disableToolbarButton: true },
+                        },
+                    }}
+                    showToolbar
+                    pageSizeOptions={[10, 20]}
                     checkboxSelection
                     disableRowSelectionOnClick
                 />

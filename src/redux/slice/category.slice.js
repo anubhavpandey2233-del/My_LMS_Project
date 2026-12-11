@@ -106,7 +106,6 @@ export const updateCategory = createAsyncThunk(
     async (data) => {
 
         try {
-
             const response = await axios.put(`${BASE_URL}category/updateCategory/${data._id}`)
 
             // const response = await fetch(`${BASE_URL}category/updateCategory/${data._id}`, {

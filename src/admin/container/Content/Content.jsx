@@ -52,11 +52,11 @@ function Content(props) {
         isLoading: contentLoading
     } = useGetAllContentQuery();
 
-      const { loading } = useDemoData({
-    dataSet: 'Commodity',
-    rowLength: 4,
-    maxColumns: 6,
-  });
+    const { loading } = useDemoData({
+        dataSet: 'Commodity',
+        rowLength: 4,
+        maxColumns: 6,
+    });
 
 
     const [addContentData] = useAddContentMutation();
@@ -99,7 +99,7 @@ function Content(props) {
         content_file: mixed().required("Please select video")
     });
 
-   
+
 
     const handleEdit = (row) => {
 
@@ -121,7 +121,7 @@ function Content(props) {
         setOpen(true);
     };
 
-   
+
 
     const filterCourse = (c_id) => {
 
@@ -144,7 +144,7 @@ function Content(props) {
         setSelectSec(selectSection || []);
     };
 
-   
+
 
     const Type = [
         { value: '', label: 'Select Type' },
@@ -321,7 +321,7 @@ function Content(props) {
                     <Button
                         variant="outlined"
                         onClick={handleClickOpen}
-                        sx={{ mr: 2 }}
+                        sx={{ display: 'block', marginLeft: 'auto', mb: 2 }}
                     >
                         Add Content
                     </Button>
@@ -431,18 +431,18 @@ function Content(props) {
                         initialState={{
                             pagination: {
                                 paginationModel: {
-                                    pageSize: 5
+                                    pageSize: 10
                                 }
                             }
                         }}
                         loading={loading}
-        slotProps={{
-          toolbar: {
-            printOptions: { disableToolbarButton: true },
-          },
-        }}
-        showToolbar
-                        pageSizeOptions={[5]}
+                        slotProps={{
+                            toolbar: {
+                                printOptions: { disableToolbarButton: true },
+                            },
+                        }}
+                        showToolbar
+                        pageSizeOptions={[10, 20]}
                         checkboxSelection
                         getRowId={(row) => row._id}
                         disableRowSelectionOnClick
