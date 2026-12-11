@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 
 function Chat(props) {
 
     const [to, setTo] = useState('')
     const [message, setMessage] = useState('')
+    const [allMessage, setALLMessage] = useState([])
 
     const socket = useMemo(() => io("http://localhost:5000"), [])
 
@@ -18,10 +19,16 @@ function Chat(props) {
 
     })
 
-    socket.on("reciver_msg", (msg) => {
-        console.log("socket", msg);
+    useEffect(() => {
+        socket.on("reciver_msg", (msg) => {
+            console.log("socket", msg);
 
-    })
+            setALLMessage(prev => [...prev, msg])
+
+        })
+    }, [])
+
+
 
     const handleSubmit = () => {
         event.preventDefault()
@@ -30,6 +37,11 @@ function Chat(props) {
 
     return (
         <>
+            {
+                allMessage.map((v) => (
+                    <p>{v}</p>
+                ))
+            }
             <form action="" onSubmit={handleSubmit}>
                 <input type="text"
                     name='to'
@@ -40,7 +52,7 @@ function Chat(props) {
                 <br />
                 <input type="text"
                     name='to'
-                    placeholder='please enter reciever Id'
+                    placeholder='please enter message'
                     onChange={(e) => setMessage(e.target.value)}
                 />
                 <br />
