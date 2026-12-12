@@ -115,7 +115,7 @@ function Category(props) {
             category_id: null,
             name: '',
             description: '',
-            category_img: []
+            category_img: null
         },
         validationSchema: categorySchema,
         onSubmit: (values, { resetForm }) => {
@@ -187,7 +187,7 @@ function Category(props) {
     const [dense, setDense] = React.useState(false);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
-    
+
     const columns = [
         {
             field: 'parent_category_id', headerName: 'Parent Category', width: 200,
@@ -257,6 +257,8 @@ function Category(props) {
         rowLength: 4,
         maxColumns: 6,
     });
+
+    console.log(values?.category_img, values?.category_img !== null);
 
 
     return (
@@ -361,9 +363,11 @@ function Category(props) {
                                     name='category_img'
                                     type="file"
                                     onChange={(event) => {
-                                        const files = Array.from(event.target.files)
-                                        setFieldValue("category_img", files)
-                                        console.log(event.target.files);
+                                        console.log(event.target.files[0]);
+
+                                        // const files = Array.from(event.target.files)
+                                        setFieldValue("category_img", event.target.files[0])
+                                        // console.log(event.target.files[0]);
 
                                         setFieldTouched("category_img", true, false)
 
@@ -379,11 +383,20 @@ function Category(props) {
                             </p>
 
                             {/* {
-                                <img src={values?.category_img ? URL.createObjectURL(values?.category_img[0]) : ''} alt="" width={"100px"} height={"100px"} />
-
+                                <img src={typeof values?.category_img == 'object' ? URL.createObjectURL(values?.category_img ? values?.category_img : '') : ''} alt="" width={"100px"} height={"100px"} />
                             } */}
 
                             {
+                                values?.category_img !== null ?
+                                    typeof values?.category_img == 'object' && values?.category_img !== null ?
+                                        <img src={URL.createObjectURL(values?.category_img)} width={'50px'} height={'50px'} />
+                                        :
+                                         <img src={IMAGE_URL + values?.category_img} width={'50px'} height={'50px'} />
+
+                                    : null
+                            }
+
+                            {/* {
                                 values?.category_img ?
 
                                     values?.category_img.map((v) => (
@@ -394,7 +407,7 @@ function Category(props) {
 
                                     ))
                                     : null
-                            }
+                            } */}
 
 
                         </form>

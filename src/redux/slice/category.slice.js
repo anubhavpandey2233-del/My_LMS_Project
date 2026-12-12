@@ -105,23 +105,23 @@ export const updateCategory = createAsyncThunk(
     'category/updateCategory',
     async (data) => {
 
+        console.log("datadatadata",data);
+        console.log("category_img",data?.category_img);
+        
         try {
-            const response = await axios.put(`${BASE_URL}category/updateCategory/${data._id}`)
 
-            // const response = await fetch(`${BASE_URL}category/updateCategory/${data._id}`, {
-            //     method: "PUT",
-            //     headers: {
-            //         "Content-Type": "application/json"
-            //     },
-            //     body: JSON.stringify(data)
-            // })
-            // const updateData = await response.json();
+            const formData = new FormData()
+            formData.append("name", data.name)
+            formData.append("parent_category_id", data.parent_category_id)
+            formData.append("description", data.description)
+            formData.append("category_img", data?.category_img)
+
+            const response = await axios.put(`${BASE_URL}category/updateCategory/${data._id}`, formData)
 
             return response.data
 
         } catch (error) {
             console.log(error);
-
         }
     }
 )
