@@ -156,11 +156,18 @@ function Category(props) {
     const { handleSubmit, touched, handleChange, handleBlur, errors, setValues, setFieldValue, values, setFieldTouched } = formik
 
     const handleEdit = (row) => {
-        handleClickOpen()
-        setValues(row)
+        handleClickOpen();
 
-        setUpdate(row._id)
-    }
+        setValues({
+            _id: row._id,
+            category_id: row.parent_category_id,
+            name: row.name,
+            description: row.description,
+            category_img: row.category_img
+        });
+
+        setUpdate(row._id);
+    };
 
     console.log(update);
 
@@ -212,20 +219,24 @@ function Category(props) {
             field: 'category_img',
             headerName: 'Images',
             width: 110,
-            renderCell: (params) => (
-                <img src={IMAGE_URL + params.row.category_img} width="50px" height="50px" />
-            )
-            // valueGetter: (value, row) => {
-            //     row?.category_img?.map((v, index) => (
-            //         <img
-            //             key={index}
-            //             src={IMAGE_URL + v}
-            //             width="50px"
-            //              
-            //             alt={row?.name}
-            //         />
-            //     ))
-            // },
+            renderCell: (params) => {
+                const image = params.row.category_img;
+
+                const imageUrl =
+                    typeof image === 'string'
+                        ? IMAGE_URL + image
+                        : image?.url || '';
+
+                return imageUrl ? (
+                    <img
+                        src={imageUrl}
+                        width="50px"
+                        height="50px"
+                        alt="Category"
+                        style={{ objectFit: 'cover' }}
+                    />
+                ) : null;
+            }
         },
         {
             field: 'Action',
@@ -388,13 +399,17 @@ function Category(props) {
 
                             {
                                 values?.category_img !== null ?
-                                    typeof values?.category_img == 'object' && values?.category_img !== null ?
+                                    values?.category_img instanceof File  ?
                                         <img src={URL.createObjectURL(values?.category_img)} width={'50px'} height={'50px'} />
                                         :
-                                         <img src={IMAGE_URL + values?.category_img} width={'50px'} height={'50px'} />
+                                        values?.category_img?.url ?
+                                            <img src={values?.category_img?.url} width={'50px'} height={'50px'} />
+                                            :
+                                            <img src={IMAGE_URL + values?.category_img} width={'50px'} height={'50px'} />
 
                                     : null
                             }
+
 
                             {/* {
                                 values?.category_img ?
