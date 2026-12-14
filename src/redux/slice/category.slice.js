@@ -116,6 +116,7 @@ export const updateCategory = createAsyncThunk(
             formData.append("description", data.description)
             formData.append("category_img", data?.category_img)
 
+          
             const response = await axios.put(`${BASE_URL}category/updateCategory/${data._id}`, formData)
 
             return response.data
@@ -125,6 +126,8 @@ export const updateCategory = createAsyncThunk(
         }
     }
 )
+
+
 
 export const searchCategory = createAsyncThunk(
     'category/searchCategory',

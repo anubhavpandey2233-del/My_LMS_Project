@@ -5,6 +5,7 @@ function Chat(props) {
 
     const [to, setTo] = useState('')
     const [message, setMessage] = useState('')
+    const [group, setGroup] = useState('')
     const [allMessage, setALLMessage] = useState([])
 
     const socket = useMemo(() => io("http://localhost:5000"), [])
@@ -28,11 +29,15 @@ function Chat(props) {
         })
     }, [])
 
-
-
     const handleSubmit = () => {
         event.preventDefault()
         socket.emit("send_msg", { to, message })
+    }
+
+
+    const handleGroupChat = () => {
+        event.preventDefault()
+        socket.emit("join_group", (group))
     }
 
     return (
@@ -59,6 +64,20 @@ function Chat(props) {
                 <br />
                 <button type='submit'>Submit</button>
             </form>
+            <br />
+            <br />
+            <h2>Join Group</h2>
+
+            <form action="" onSubmit={handleGroupChat}>
+                <input type="text"
+                    name='join_group'
+                    placeholder='please enter group name'
+                    onChange={(e) => setGroup(e.target.value)}
+                />
+                <br /><br />
+                <input type="submit" />
+            </form>
+
         </>
     );
 }
