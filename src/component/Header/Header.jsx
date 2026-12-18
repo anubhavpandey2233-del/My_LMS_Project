@@ -22,7 +22,9 @@ function Header(props) {
         dispatch(fetchCategory())
     }, [])
 
-    const fCat = categoryData?.category?.filter((v) => v.parent_category_id == null)
+    const fCat = (categoryData?.category || []).filter(
+        (v) => v.parent_category_id == null
+    )
 
     console.log(fCat);
 

@@ -10,29 +10,25 @@ const initialState = {
 
 export const fetchCategory = createAsyncThunk(
     'category/fetchCategory',
-    async () => {
-
+    async (_, { rejectWithValue }) => {
         try {
-            const response = await axios.get(BASE_URL + 'category/getAllCategory')
+            const response = await axios.get(
+                BASE_URL + 'category/getAllCategory'
+            );
 
-            // const response = await fetch(BASE_URL + 'category/getAllCategory')
-            // const cData = await response.json()
+            console.log("Category Response:", response.data);
 
-            // console.log(cData);
+            return response.data.data;
 
-            console.log("responsedata", response);
-
-
-            return response.data.data
-            // return cData.data
         } catch (error) {
-            console.log(error);
+            console.log("Category API Error:", error.response?.data || error.message);
 
+            return rejectWithValue(
+                error.response?.data?.message || error.message
+            );
         }
-
-
     }
-)
+);
 
 export const deleteCategory = createAsyncThunk(
     'category/deleteCategory',
@@ -150,36 +146,49 @@ const categorySlice = createSlice({
     initialState,
     extraReducers: (builder) => {
 
-        builder.addCase(fetchCategory.fulfilled, (state, action) => {
-            state.category = action.payload
+    builder
+        .addCase(fetchCategory.pending, (state) => {
+            state.isLoading = true;
+            state.error = null;
         })
 
-        builder.addCase(deleteCategory.fulfilled, (state, action) => {
-            state.category = state.category.filter((v) => v._id !== action.payload)
+        .addCase(fetchCategory.fulfilled, (state, action) => {
+            state.isLoading = false;
+            state.category = action.payload || [];
         })
 
-
-        builder.addCase(addCategory.fulfilled, (state, action) => {
-            state.category.push(action.payload)
+        .addCase(fetchCategory.rejected, (state, action) => {
+            state.isLoading = false;
+            state.error = action.payload || action.error.message;
+            state.category = [];
         })
 
-
-        builder.addCase(updateCategory.fulfilled, (state, action) => {
-            const index = state.category.findIndex(
-                (v) => v._id === action.payload._id
+        .addCase(deleteCategory.fulfilled, (state, action) => {
+            state.category = state.category.filter(
+                (v) => v._id !== action.payload
             );
-            console.log(index);
-
-            state.category[index] = action.payload
-
         })
 
-        builder.addCase(searchCategory.fulfilled, (state, action) => {
-            state.category = action.payload
+        .addCase(addCategory.fulfilled, (state, action) => {
+            if (action.payload) {
+                state.category.push(action.payload);
+            }
         })
 
+        .addCase(updateCategory.fulfilled, (state, action) => {
+            const index = state.category.findIndex(
+                (v) => v._id === action.payload?._id
+            );
 
-    }
+            if (index !== -1) {
+                state.category[index] = action.payload;
+            }
+        })
+
+        .addCase(searchCategory.fulfilled, (state, action) => {
+            state.category = action.payload?.data || [];
+        });
+}
 })
 
 export default categorySlice.reducer;

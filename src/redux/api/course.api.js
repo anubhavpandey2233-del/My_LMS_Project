@@ -148,13 +148,13 @@ export const courseApi = createApi({
 
             async onQueryStarted(data, { dispatch, queryFulfilled }) {
 
-                
+
 
                 const patchResult = dispatch(
 
                     courseApi.util.updateQueryData('getAllCourse', undefined, (draft) => {
 
-                        const index = draft?.data?.findIndex(v => v._id ==data?._id)
+                        const index = draft?.data?.findIndex(v => v._id == data?._id)
 
                         console.log("index", index);
 
