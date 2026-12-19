@@ -5,6 +5,7 @@ import { deleteCart, fetchCart, fetchLoginUserCart } from '../redux/slice/cart.s
 import { fetchCategory } from '../redux/slice/category.slice';
 import { useGetAllCourseQuery } from '../redux/api/course.api';
 import { IMAGE_URL } from '../utills/url';
+import { useCreateOrderMutation, useVerifyPaymentMutation } from '../redux/api/payment.api';
 
 function Cart(props) {
 
@@ -17,19 +18,117 @@ function Cart(props) {
     const { data: courseData, isError: courseError, isLoading: courseLoading } = useGetAllCourseQuery();
     console.log("courseData", courseData);
 
+    // ------------------------------------------------------------Payment-------------------------------------------------------------
+
+    const [createOrder] = useCreateOrderMutation();
+    console.log("createOrder", createOrder);
+
+    const [verifyPayment] = useVerifyPaymentMutation();
+    console.log("verifyPayment", verifyPayment);
+
+    const loadScript = (src) => {
+        return new Promise((resolve) => {
+            const script = document.createElement("script");
+            script.src = src;
+            script.onload = () => {
+                resolve(true);
+            };
+            script.onerror = () => {
+                resolve(false);
+            };
+            document.body.appendChild(script);
+        });
+    };
+
+    useEffect(() => {
+        loadScript("https://checkout.razorpay.com/v1/checkout.js");
+    });
+
+    const handlePayment = async () => {
+        try {
 
 
+            // Step 2: Create order from backend
+            const orderRes = await createOrder({
+                amount: total,
+                currency: "INR",
+                user_id: "6b2493a13b4fe26b5c1c6066"
+            }).unwrap();
 
+            console.log("Order Response:", orderRes);
+
+            const order = orderRes.data;
+
+
+            const options = {
+                key: "rzp_test_U1YmG8epvznU4K",
+                amount: order.amount,
+                currency: order.currency,
+                name: "PP Company",
+                description: "Course Purchase",
+                order_id: order.order_id,
+
+                handler: async function (response) {
+
+
+                    try {
+                        const verifyResponse = await verifyPayment({
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_signature: response.razorpay_signature
+                        }).unwrap();
+
+                        console.log("Verify Response:", verifyResponse);
+
+                        if (verifyResponse.status === "ok") {
+                            alert("Payment Successful!");
+                        }
+
+                    } catch (error) {
+                        console.log("Verification Error:", error);
+                        alert("Payment Verification Failed!");
+                    }
+                },
+
+                prefill: {
+                    name: "Palak PAndey",
+                    email: "palak@gmail.com",
+                    contact: "9999999999"
+                },
+
+                theme: {
+                    color: "#F37254"
+                }
+            };
+
+
+            const paymentObject = new window.Razorpay(options);
+
+            paymentObject.on("payment.failed", function (response) {
+                console.log("Payment Failed:", response.error);
+                alert("Payment Failed!");
+            });
+
+            paymentObject.open();
+
+        } catch (error) {
+            console.log("Payment Error:", error);
+            alert(error?.data?.message || "Something went wrong!");
+        }
+    };
+
+
+    // ------------------------------------------------------------Payment-------------------------------------------------------------
     const dispatch = useDispatch()
 
     useEffect(() => {
         dispatch(fetchCart())
         dispatch(fetchLoginUserCart('6b0d44e5907d0677828caa3d'))
         dispatch(fetchCategory());
-       
+
     }, [dispatch]);
 
-    
+
 
 
     const originalPrice = cartData?.cart?.items?.reduce((accum, i) => (accum + i.price), 0)
@@ -97,7 +196,7 @@ Page content START */}
                                                 cartData?.cart?.items?.map(v => {
 
                                                     const course = courseData?.data?.find((v1) => v1._id === v.course_id);
-                                                       console.log("Course Image:", course?.course_img);
+                                                    console.log("Course Image:", course?.course_img);
 
                                                     return (
                                                         <tr>
@@ -122,16 +221,16 @@ Page content START */}
 
                                                             <td>
 
-                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0" onClick={()=>dispatch(deleteCart(v._id))}><i className="fas fa-fw fa-times" /></button>
-                                                              
+                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0" onClick={() => dispatch(deleteCart(v._id))}><i className="fas fa-fw fa-times" /></button>
+
                                                             </td>
-                                                            
+
                                                         </tr>
                                                     )
                                                 })
                                             }
 
-                                       
+
 
                                         </tbody>
                                     </table>
@@ -175,7 +274,14 @@ Page content START */}
                                 </ul>
                                 {/* Button */}
                                 <div className="d-grid">
-                                    <a href="checkout.html" className="btn btn-lg btn-success">Proceed to Checkout</a>
+                                    <button
+                                        type="button"
+                                        className="btn btn-lg btn-success"
+                                        onClick={handlePayment}
+                                        disabled={!cartData?.cart?.items?.length}
+                                    >
+                                        Proceed to Checkout
+                                    </button>
                                 </div>
                                 {/* Content */}
                                 <p className="small mb-0 mt-2 text-center">By completing your purchase, you agree to these <a href="#"><strong>Terms of Service</strong></a></p>
