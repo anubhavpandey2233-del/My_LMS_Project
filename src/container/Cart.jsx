@@ -48,12 +48,12 @@ function Cart(props) {
         try {
 
 
-            // Step 2: Create order from backend
+            
             const orderRes = await createOrder({
                 amount: total,
                 currency: "INR",
                 user_id: "6b2493a13b4fe26b5c1c6066"
-            }).unwrap();
+            });
 
             console.log("Order Response:", orderRes);
 
@@ -76,7 +76,7 @@ function Cart(props) {
                             razorpay_order_id: response.razorpay_order_id,
                             razorpay_payment_id: response.razorpay_payment_id,
                             razorpay_signature: response.razorpay_signature
-                        }).unwrap();
+                        });
 
                         console.log("Verify Response:", verifyResponse);
 
@@ -113,7 +113,7 @@ function Cart(props) {
 
         } catch (error) {
             console.log("Payment Error:", error);
-            alert(error?.data?.message || "Something went wrong!");
+            alert("Something went wrong!");
         }
     };
 
