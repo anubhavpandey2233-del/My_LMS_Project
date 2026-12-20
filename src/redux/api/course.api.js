@@ -180,6 +180,11 @@ export const courseApi = createApi({
                 }
             },
 
+        }),
+        searchCourse:build.query({
+             query: (search) => `/course/search?search=${encodeURIComponent(search)}`,
+            // providesTags:['course']
+
         })
     })
 })
@@ -188,5 +193,6 @@ export const {
     useGetAllCourseQuery,
     useAddCourseMutation,
     useDeleteCourseMutation,
-    useEditCourseMutation
+    useEditCourseMutation,
+    useSearchCourseQuery
 } = courseApi

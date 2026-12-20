@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { ThemeContext } from '../../context/reducer/ThemeContext';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -6,8 +6,11 @@ import Switch from '@mui/material/Switch';
 import { Link, NavLink } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCategory } from '../../redux/slice/category.slice';
+import { useSearchCourseQuery } from '../../redux/api/course.api';
 
 function Header(props) {
+
+    const [searchText, setSearchText] = useState('');
 
     const theme = useContext(ThemeContext)
     console.log("Themmmmeeeeeeeee");
@@ -17,6 +20,22 @@ function Header(props) {
 
     console.log(categoryData);
     const dispatch = useDispatch()
+
+    const {
+        data: searchData,
+        isError,
+        isLoading
+    } = useSearchCourseQuery(searchText)
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+
+        const search = searchText.trim();
+
+        window.location.href = search
+            ? `/courses?search=${search}`
+            : '/courses';
+    };
 
     useEffect(() => {
         dispatch(fetchCategory())
@@ -624,8 +643,14 @@ function Header(props) {
                         {/* Nav Search START */}
                         <div className="nav my-3 my-xl-0 px-4 flex-nowrap align-items-center">
                             <div className="nav-item w-100">
-                                <form className="position-relative">
-                                    <input className="form-control pe-5 bg-transparent" type="search" placeholder="Search" aria-label="Search" />
+                                <form className="position-relative" onSubmit={handleSearch}>
+                                    <input className="form-control pe-5 bg-transparent"
+                                        type="search"
+                                        placeholder="Search"
+                                        aria-label="Search"
+                                        value={searchText}
+                                        onChange={(e) => setSearchText(e.target.value)}
+                                    />
                                     <button className="btn bg-transparent px-2 py-0 position-absolute top-50 end-0 translate-middle-y" type="submit"><i className="fas fa-search fs-6 " /></button>
                                 </form>
                             </div>
