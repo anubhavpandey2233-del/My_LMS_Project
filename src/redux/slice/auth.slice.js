@@ -5,7 +5,8 @@ import { BASE_URL } from "../../utills/url";
 const initialState = {
     isLoading: false,
     user: null,
-    error: null
+    error: null,
+    isLoggedIn: false
 }
 
 
@@ -60,6 +61,21 @@ export const loginUser = createAsyncThunk(
     }
 )
 
+export const logout = createAsyncThunk(
+    'user/logout',
+    async () => {
+        try {
+            const response = await axios.post(BASE_URL + 'user/logout', {}, { withCredentials: true })
+
+            return response?.data?.data
+        } catch (error) {
+            console.log(error);
+
+        }
+    }
+)
+
+
 export const continueWithGoogle = createAsyncThunk(
     'user/continueWithGoogle',
     async () => {
@@ -81,24 +97,32 @@ const userSlice = createSlice({
     extraReducers: (builder) => {
         builder.addCase(registerUser.fulfilled, (state, action) => {
             if (action.payload) {
-                state.user.push(action.payload)
+                state.user = (action.payload)
             }
         })
 
         builder.addCase(verifyUserOtp.fulfilled, (state, action) => {
             if (action.payload) {
-                state.user.push(action.payload)
+                state.user = (action.payload)
             }
         })
 
         builder.addCase(loginUser.fulfilled, (state, action) => {
             if (action.payload) {
-                state.user.push(action.payload)
+                state.user = action.payload
+                state.isLoggedIn = true;
+  console.log("Login successful", state.isLoggedIn);
             }
         })
 
         builder.addCase(continueWithGoogle.fulfilled, (state, action) => {
-            state.section = action.payload
+            state.user = action.payload;
+            state.isLoggedIn = true;
+        })
+
+        builder.addCase(logout.fulfilled, (state, action) => {
+            state.user = null;
+            state.isLoggedIn = false;
         })
 
     }

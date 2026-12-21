@@ -3,14 +3,19 @@ import { ThemeContext } from '../../context/reducer/ThemeContext';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCategory } from '../../redux/slice/category.slice';
 import { useSearchCourseQuery } from '../../redux/api/course.api';
+import { logout } from '../../redux/slice/auth.slice';
 
 function Header(props) {
 
     const [searchText, setSearchText] = useState('');
+
+    const { user, isLoggedIn } = useSelector((state) => state.user);
+
+    const navigate = useNavigate()
 
     const theme = useContext(ThemeContext)
     console.log("Themmmmeeeeeeeee");
@@ -36,6 +41,13 @@ function Header(props) {
             ? `/courses?search=${search}`
             : '/courses';
     };
+
+
+    const handleLogout = async () => {
+        await dispatch(logout())
+
+        navigate("/login")
+    }
 
     useEffect(() => {
         dispatch(fetchCategory())
@@ -235,9 +247,27 @@ function Header(props) {
                             <li><a className="dropdown-item" href="#"><i className="bi bi-person fa-fw me-2" />Edit Profile</a></li>
                             <li><a className="dropdown-item" href="#"><i className="bi bi-gear fa-fw me-2" />Account Settings</a></li>
                             <li><a className="dropdown-item" href="#"><i className="bi bi-info-circle fa-fw me-2" />Help</a></li>
-                            <li><Link to={'/signup'} className="dropdown-item bg-danger-soft-hover" href="#"><i className="bi bi-power fa-fw me-2" />
-                                Sign Out
-                            </Link></li>
+
+
+
+                            {isLoggedIn ? (
+                                <li>
+                                    <button
+                                        className="dropdown-item bg-danger-soft-hover"
+                                        onClick={handleLogout}
+                                    >
+                                        <i className="bi bi-power fa-fw me-2" />
+                                        Sign Out
+                                    </button>
+                                </li>
+                            ) : (
+                                <li>
+                                    <Link to="/login" className="dropdown-item">
+                                        <i className="bi bi-box-arrow-in-right fa-fw me-2" />
+                                        Login
+                                    </Link>
+                                </li>
+                            )}
                             <li> <hr className="dropdown-divider" /></li>
                             {/* Dark mode switch START */}
                             <li>
