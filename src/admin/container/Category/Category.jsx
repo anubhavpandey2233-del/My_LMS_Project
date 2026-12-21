@@ -89,26 +89,6 @@ function Category(props) {
     })
 
 
-    // const columns = [
-    //     { field: 'name', headerName: 'Name', width: 130 },
-    //     { field: 'description', headerName: 'Description', width: 130 },
-    //     {
-    //         headerName: 'Action',
-    //         renderCell: (params) => (
-    //             <>
-    //                 <IconButton aria-label="delete" onClick={() => dispatch(deleteCategory(params.row._id))}>
-    //                     <DeleteIcon />
-    //                 </IconButton>
-
-    //                 <IconButton aria-label="delete" onClick={() => dispatch(updateCategory(params.row._id))}>
-    //                     <EditIcon />
-    //                 </IconButton>
-    //             </>
-    //         )
-    //     }
-
-    // ]
-
 
     const formik = useFormik({
         initialValues: {
@@ -399,7 +379,7 @@ function Category(props) {
 
                             {
                                 values?.category_img !== null ?
-                                    values?.category_img instanceof File  ?
+                                    values?.category_img instanceof File ?
                                         <img src={URL.createObjectURL(values?.category_img)} width={'50px'} height={'50px'} />
                                         :
                                         values?.category_img?.url ?

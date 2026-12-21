@@ -23,12 +23,12 @@ export const fetchSection = createAsyncThunk(
     }
 )
 
-export const fetchCatToCou =createAsyncThunk(
+export const fetchCatToCou = createAsyncThunk(
     'courseCat/fetchCatToCou',
     async (id) => {
         try {
             const response = await axios.get(`${BASE_URL}section/getCatToCourse/${id}`)
-            console.log("responseresponse",response);
+            console.log("responseresponse", response);
             return response.data.data
         } catch (error) {
             console.log(error)
@@ -57,10 +57,7 @@ export const addSection = createAsyncThunk(
         console.log(data)
 
         try {
-            const response = await axios.post(
-                BASE_URL + 'section/postSection',
-                data
-            )
+            const response = await axios.post(BASE_URL + 'section/postSection', data)
             return response?.data?.data
         } catch (error) {
             console.log(error)
@@ -102,9 +99,9 @@ const sectionSlice = createSlice({
         })
 
         builder.addCase(fetchCatToCou.fulfilled, (state, action) => {
-            state.courseCat =action.payload
-            console.log("courseCat",action.payload);
-            
+            state.courseCat = action.payload
+            console.log("courseCat", action.payload);
+
         })
 
         builder.addCase(deleteSection.fulfilled, (state, action) => {
@@ -117,7 +114,7 @@ const sectionSlice = createSlice({
             if (action.payload) {
                 state.section.push(action.payload)
             }
-            
+
         })
 
 

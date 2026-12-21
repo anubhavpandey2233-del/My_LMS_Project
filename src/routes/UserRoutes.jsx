@@ -13,6 +13,9 @@ import Checkout from '../container/Checkout';
 import Faqs from '../container/Faqs';
 import CourseDetail from '../container/CourseDetail';
 import Chat from '../container/Chat';
+import Signup from '../container/Signup';
+import VerifyOTP from '../container/VerifyOTP';
+import Login from '../container/Login';
 
 function UserRoutes(props) {
     const theme = useContext(ThemeContext)
@@ -27,10 +30,13 @@ function UserRoutes(props) {
                 <Route path='/cart' element={<Cart />} />
                 <Route path='/wishlist' element={<Wishlist />} />
                 <Route path='/checkout' element={<Checkout />} />
-                <Route path='/course-detail/:id' element={<CourseDetail/>}/>
+                <Route path='/course-detail/:id' element={<CourseDetail />} />
                 <Route path='/faqs' element={<Faqs />} />
                 <Route path='/contact' element={<Contact />} />
-                <Route path='/socket' element={<Chat/>}/>
+                <Route path='/socket' element={<Chat />} />
+                <Route path='/signup' element={<Signup />} />
+                <Route path='/verifyotp' element={<VerifyOTP />} />
+                <Route path='/login' element={<Login />} />
             </Routes>
             <Footer />
         </div>

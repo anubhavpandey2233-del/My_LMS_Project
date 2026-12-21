@@ -4,14 +4,16 @@ import courseReducer from "./slice/course.slice";
 import sectionReducer from "./slice/section.slice"
 import { courseApi } from "./api/course.api";
 import { contentApi } from "./api/content.api";
-import  cartReducer from "./slice/cart.slice"
+import cartReducer from "./slice/cart.slice";
+import userReducer from "./slice/auth.slice"
 
 export const store = configureStore({
     reducer: {
         category: categoryReducer,
         course: courseReducer,
         section: sectionReducer,
-        cart:cartReducer,
+        cart: cartReducer,
+        user: userReducer,
         [courseApi.reducerPath]: courseApi.reducer,
         [contentApi.reducerPath]: contentApi.reducer,
 

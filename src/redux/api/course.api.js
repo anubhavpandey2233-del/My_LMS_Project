@@ -182,7 +182,7 @@ export const courseApi = createApi({
 
         }),
         searchCourse:build.query({
-             query: (search) => `/course/search?search=${encodeURIComponent(search)}`,
+             query: (search) => `/course/search?search=${(search)}`,
             // providesTags:['course']
 
         })
