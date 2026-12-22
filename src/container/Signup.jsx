@@ -3,7 +3,7 @@ import React from 'react';
 import { number, object, string } from 'yup';
 import { continueWithGoogle, registerUser } from '../redux/slice/auth.slice';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 
 function Signup(props) {
@@ -225,7 +225,7 @@ function Signup(props) {
                                     </div>
                                     {/* Sign up link */}
                                     <div className="mt-4 text-center">
-                                        <span>Already have an account?<a href="sign-in.html"> Sign in here</a></span>
+                                        <span >Already have an account?<Link onClick={()=>navigate("/login")} href="sign-in.html"> Sign in here</Link></span>
                                     </div>
                                 </div>
                             </div>

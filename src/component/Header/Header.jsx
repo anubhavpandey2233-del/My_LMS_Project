@@ -13,7 +13,9 @@ function Header(props) {
 
     const [searchText, setSearchText] = useState('');
 
-    const { user, isLoggedIn } = useSelector((state) => state.user);
+    const { user } = useSelector((state) => state.user);
+    console.log("useruseruser", user);
+
 
     const navigate = useNavigate()
 
@@ -46,7 +48,7 @@ function Header(props) {
     const handleLogout = async () => {
         await dispatch(logout())
 
-        navigate("/login")
+        // navigate("/login")
     }
 
     useEffect(() => {
@@ -250,7 +252,7 @@ function Header(props) {
 
 
 
-                            {isLoggedIn ? (
+                            {user ? (
                                 <li>
                                     <button
                                         className="dropdown-item bg-danger-soft-hover"

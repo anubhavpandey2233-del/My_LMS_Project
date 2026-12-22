@@ -2,13 +2,14 @@ import { useFormik } from 'formik';
 import React from 'react';
 import { object, string } from 'yup';
 import { loginUser } from '../redux/slice/auth.slice';
-import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, useNavigate } from 'react-router';
+import Spinner from './spinner/Spinner';
 
 function Login(props) {
 
-    const dispatch=useDispatch()
-    const navigate=useNavigate()
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
 
     let userSchema = object({
         email: string().required("Please enter email..."),
@@ -24,24 +25,30 @@ function Login(props) {
         onSubmit: (values, { resetForm }) => {
             console.log(values);
 
-            
 
             dispatch(loginUser(values));
-
-
             resetForm()
 
-            navigate("/")
+            // navigate("/")
 
         },
     });
 
     const { handleSubmit, touched, handleChange, handleBlur, errors, setValues, setFieldValue, values, setFieldTouched } = formik
 
+    const auth = useSelector((state) => state.user)
+    console.log("authauthauthauth", auth.error);
+
+    if(auth.isLoading){
+        return <Spinner/>
+    }
 
 
     return (
         <main>
+
+          
+
             <section className="p-0 d-flex align-items-center position-relative overflow-hidden">
                 <div className="container-fluid">
                     <div className="row">
@@ -86,6 +93,11 @@ function Login(props) {
                                     <h1 className="fs-2">Login into Eduport!</h1>
                                     <p className="lead mb-4">Nice to see you! Please log in with your account.</p>
                                     {/* Form START */}
+
+                                    {
+                                        <h6 style={{ color: 'red' }}> {auth.error ? 'Please enter correct email or password' : ''}</h6>
+                                    }
+
                                     <form onSubmit={handleSubmit}>
                                         {/* Email */}
                                         <div className="mb-4">
@@ -178,7 +190,7 @@ function Login(props) {
                                     </div>
                                     {/* Sign up link */}
                                     <div className="mt-4 text-center">
-                                        <span>Don't have an account? <a href="sign-up.html">Signup here</a></span>
+                                        <span>Don't have an account? <Link onClick={() => navigate("/signup")} href="sign-up.html">Signup here</Link></span>
                                     </div>
                                 </div>
                             </div> {/* Row END */}

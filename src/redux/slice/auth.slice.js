@@ -1,18 +1,18 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { BASE_URL } from "../../utills/url";
+import { setAlert } from "./alert.slice";
 
 const initialState = {
     isLoading: false,
     user: null,
     error: null,
-    isLoggedIn: false
 }
 
 
 export const registerUser = createAsyncThunk(
     'user/registerUser',
-    async (data) => {
+    async (data, { dispatch }) => {
 
         console.log("data", data);
 
@@ -20,7 +20,14 @@ export const registerUser = createAsyncThunk(
             const response = await axios.post(BASE_URL + 'user/register', data)
             console.log("response", response);
 
-            return response?.data
+            if (response?.data) {
+
+                dispatch(setAlert({ text: response?.data?.message, variant: "success" }))
+
+
+                return response?.data?.data
+            }
+
         } catch (error) {
             console.log(error);
         }
@@ -46,7 +53,7 @@ export const verifyUserOtp = createAsyncThunk(
 
 export const loginUser = createAsyncThunk(
     'user/loginUser',
-    async (data) => {
+    async (data, { dispatch, rejectWithValue }) => {
 
         console.log("data", data);
 
@@ -54,20 +61,38 @@ export const loginUser = createAsyncThunk(
             const response = await axios.post(BASE_URL + 'user/login', data, { withCredentials: true })
             console.log("response", response);
 
-            return response?.data
+            if (response?.data) {
+
+                dispatch(setAlert({ text: response?.data?.message, variant: "success" }))
+
+
+                return response?.data?.data
+            }
+
+
         } catch (error) {
-            console.log(error);
+            console.log("errorerrorerror", error?.response?.data?.message);
+            dispatch(setAlert({ text: error?.response?.data?.message, variant: "error" }))
+
+          return rejectWithValue(error?.response?.data?.message)
+
         }
     }
 )
 
 export const logout = createAsyncThunk(
     'user/logout',
-    async () => {
+    async (_, { dispatch }) => {
         try {
             const response = await axios.post(BASE_URL + 'user/logout', {}, { withCredentials: true })
 
-            return response?.data?.data
+            if (response?.data) {
+
+                dispatch(setAlert({ text: response?.data?.message, variant: "success" }))
+
+
+                return response?.data?.data
+            }
         } catch (error) {
             console.log(error);
 
@@ -107,22 +132,39 @@ const userSlice = createSlice({
             }
         })
 
+        builder.addCase(loginUser.pending, (state, action) => {
+           
+                state.isLoading = true
+                state.user = null
+                state.error = null
+
+           
+        })
+
         builder.addCase(loginUser.fulfilled, (state, action) => {
-            if (action.payload) {
+           
+                state.isLoading = false
                 state.user = action.payload
-                state.isLoggedIn = true;
-  console.log("Login successful", state.isLoggedIn);
-            }
+                state.error = null
+                console.log("Login successful", state.isLoggedIn);
+           
+        })
+
+         builder.addCase(loginUser.rejected, (state, action) => {
+            
+                state.isLoading = false
+                state.user = null
+                state.error = action.payload
+                console.log("rejected ",);
+           
         })
 
         builder.addCase(continueWithGoogle.fulfilled, (state, action) => {
             state.user = action.payload;
-            state.isLoggedIn = true;
         })
 
         builder.addCase(logout.fulfilled, (state, action) => {
             state.user = null;
-            state.isLoggedIn = false;
         })
 
     }

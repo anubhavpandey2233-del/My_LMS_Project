@@ -6,6 +6,7 @@ import { courseApi } from "./api/course.api";
 import { contentApi } from "./api/content.api";
 import cartReducer from "./slice/cart.slice";
 import userReducer from "./slice/auth.slice"
+import alertReducer from "./slice/alert.slice"
 
 export const store = configureStore({
     reducer: {
@@ -14,6 +15,7 @@ export const store = configureStore({
         section: sectionReducer,
         cart: cartReducer,
         user: userReducer,
+        alert:alertReducer,
         [courseApi.reducerPath]: courseApi.reducer,
         [contentApi.reducerPath]: contentApi.reducer,
 
