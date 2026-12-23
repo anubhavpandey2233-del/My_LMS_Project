@@ -74,7 +74,7 @@ export const loginUser = createAsyncThunk(
             console.log("errorerrorerror", error?.response?.data?.message);
             dispatch(setAlert({ text: error?.response?.data?.message, variant: "error" }))
 
-          return rejectWithValue(error?.response?.data?.message)
+            return rejectWithValue(error?.response?.data?.message)
 
         }
     }
@@ -116,6 +116,22 @@ export const continueWithGoogle = createAsyncThunk(
 
 )
 
+
+export const verifyUser = createAsyncThunk(
+    'user/verifyUser',
+    async (_, { rejectWithValue }) => {
+        try {
+            const response = await axios.post(BASE_URL + 'user/verifyUser', {}, { withCredentials: true }
+            )
+            console.log("response", response);
+
+            return response?.data?.data
+        } catch (error) {
+            console.log(error);
+        }
+    }
+)
+
 const userSlice = createSlice({
     name: 'user',
     initialState,
@@ -133,30 +149,30 @@ const userSlice = createSlice({
         })
 
         builder.addCase(loginUser.pending, (state, action) => {
-           
-                state.isLoading = true
-                state.user = null
-                state.error = null
 
-           
+            state.isLoading = true
+            state.user = null
+            state.error = null
+
+
         })
 
         builder.addCase(loginUser.fulfilled, (state, action) => {
-           
-                state.isLoading = false
-                state.user = action.payload
-                state.error = null
-                console.log("Login successful", state.isLoggedIn);
-           
+
+            state.isLoading = false
+            state.user = action.payload
+            state.error = null
+            console.log("Login successful", state.isLoggedIn);
+
         })
 
-         builder.addCase(loginUser.rejected, (state, action) => {
-            
-                state.isLoading = false
-                state.user = null
-                state.error = action.payload
-                console.log("rejected ",);
-           
+        builder.addCase(loginUser.rejected, (state, action) => {
+
+            state.isLoading = false
+            state.user = null
+            state.error = action.payload
+            console.log("rejected ",);
+
         })
 
         builder.addCase(continueWithGoogle.fulfilled, (state, action) => {
@@ -166,6 +182,14 @@ const userSlice = createSlice({
         builder.addCase(logout.fulfilled, (state, action) => {
             state.user = null;
         })
+
+        builder.addCase(verifyUser.fulfilled, (state, action) => {
+            state.user = action.payload;
+        });
+
+        builder.addCase(verifyUser.rejected, (state) => {
+            state.user = null;
+        });
 
     }
 })

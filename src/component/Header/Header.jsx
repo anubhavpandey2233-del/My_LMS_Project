@@ -7,7 +7,7 @@ import { Link, NavLink, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCategory } from '../../redux/slice/category.slice';
 import { useSearchCourseQuery } from '../../redux/api/course.api';
-import { logout } from '../../redux/slice/auth.slice';
+import { logout, verifyUser } from '../../redux/slice/auth.slice';
 
 function Header(props) {
 
@@ -46,13 +46,16 @@ function Header(props) {
 
 
     const handleLogout = async () => {
-        await dispatch(logout())
+    const result = await dispatch(logout());
 
-        // navigate("/login")
+    if (logout.fulfilled.match(result)) {
+        navigate("/login");
     }
+};
 
     useEffect(() => {
         dispatch(fetchCategory())
+         dispatch(verifyUser());
     }, [])
 
     const fCat = (categoryData?.category || []).filter(
