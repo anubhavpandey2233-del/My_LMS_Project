@@ -16,6 +16,7 @@ import Chat from '../container/Chat';
 import Signup from '../container/Signup';
 import VerifyOTP from '../container/VerifyOTP';
 import Login from '../container/Login';
+import ForgotPassword from '../container/ForgotPassword';
 
 function UserRoutes(props) {
     const theme = useContext(ThemeContext)
@@ -37,6 +38,7 @@ function UserRoutes(props) {
                 <Route path='/signup' element={<Signup />} />
                 <Route path='/verifyotp' element={<VerifyOTP />} />
                 <Route path='/login' element={<Login />} />
+                <Route path='/forgotpassword' element={<ForgotPassword />} />
             </Routes>
             <Footer />
         </div>
