@@ -1,7 +1,7 @@
 import { useFormik } from 'formik';
 import React from 'react';
 import { object, string } from 'yup';
-import { loginUser } from '../redux/slice/auth.slice';
+import { forgotPassword, loginUser } from '../redux/slice/auth.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink, useNavigate } from 'react-router';
 import Spinner from './spinner/Spinner';
@@ -50,6 +50,10 @@ function Login(props) {
 
     const handleFacebook = () => {
         window.location.href = BASE_URL + "user/auth/facebook"
+    }
+
+    const handleforgot=()=>{
+        dispatch(forgotPassword())
     }
 
     return (
@@ -164,7 +168,7 @@ function Login(props) {
                                                 <label className="form-check-label" htmlFor="exampleCheck1">Remember me</label>
                                             </div>
                                             <div className="text-primary-hover">
-                                                <NavLink to={'/forgotpassword'} className="text-secondary">
+                                                <NavLink to={'/forgotpassword'} className="text-secondary" onClick={handleforgot}>
                                                     <u>Forgot password?</u>
                                                 </NavLink>
                                             </div>
