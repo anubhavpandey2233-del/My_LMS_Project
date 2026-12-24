@@ -9,6 +9,7 @@ import { fetchCategory } from '../../redux/slice/category.slice';
 import { useSearchCourseQuery } from '../../redux/api/course.api';
 import { logout, verifyUser } from '../../redux/slice/auth.slice';
 
+
 function Header(props) {
 
     const [searchText, setSearchText] = useState('');
