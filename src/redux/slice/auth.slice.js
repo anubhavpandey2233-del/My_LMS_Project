@@ -159,6 +159,7 @@ const userSlice = createSlice({
 
         })
 
+        
 
         builder.addCase(logout.fulfilled, (state, action) => {
             state.user = null;
