@@ -3,7 +3,7 @@ import React from 'react';
 import { object, string } from 'yup';
 import { loginUser } from '../redux/slice/auth.slice';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import Spinner from './spinner/Spinner';
 import { BASE_URL } from '../utills/url';
 
@@ -164,9 +164,9 @@ function Login(props) {
                                                 <label className="form-check-label" htmlFor="exampleCheck1">Remember me</label>
                                             </div>
                                             <div className="text-primary-hover">
-                                                <Link to={'/forgotpassword'} className="text-secondary">
+                                                <NavLink to={'/forgotpassword'} className="text-secondary">
                                                     <u>Forgot password?</u>
-                                                </Link>
+                                                </NavLink>
                                             </div>
                                         </div>
                                         {/* Button */}
