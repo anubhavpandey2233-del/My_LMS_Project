@@ -39,25 +39,20 @@ function Login(props) {
     const auth = useSelector((state) => state.user)
     console.log("authauthauthauth", auth.error);
 
-    if(auth.isLoading){
-        return <Spinner/>
+    if (auth.isLoading) {
+        return <Spinner />
     }
 
-    const handleGoogle=()=>{
-
-        window.location.href="https://node-backend-wheat.vercel.app/api/v1/user/auth/google/"
-
+    const handleGoogle = () => {
+        window.location.href = "https://node-backend-wheat.vercel.app/api/v1/user/auth/google/"
     }
 
-    const handleFacebook=()=>{
-        window.location.href="https://node-backend-wheat.vercel.app/api/v1/user/auth/facebook"
+    const handleFacebook = () => {
+        window.location.href = "https://node-backend-wheat.vercel.app/api/v1/user/auth/facebook"
     }
 
     return (
         <main>
-
-          
-
             <section className="p-0 d-flex align-items-center position-relative overflow-hidden">
                 <div className="container-fluid">
                     <div className="row">
