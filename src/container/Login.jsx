@@ -52,9 +52,7 @@ function Login(props) {
         window.location.href = BASE_URL + "user/auth/facebook"
     }
 
-    const handleforgot=()=>{
-        dispatch(forgotPassword({email:values.email}))
-    }
+  
 
     return (
         <main>
@@ -168,7 +166,7 @@ function Login(props) {
                                                 <label className="form-check-label" htmlFor="exampleCheck1">Remember me</label>
                                             </div>
                                             <div className="text-primary-hover">
-                                                <NavLink to={'/forgotpassword'} className="text-secondary" onClick={handleforgot}>
+                                                <NavLink  className="text-secondary" onClick={handleforgot}>
                                                     <u>Forgot password?</u>
                                                 </NavLink>
                                             </div>
