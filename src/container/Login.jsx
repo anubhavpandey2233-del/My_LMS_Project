@@ -45,12 +45,12 @@ function Login(props) {
 
     const handleGoogle=()=>{
 
-        window.location.href="http://localhost:4000/api/v1/user/auth/google/"
+        window.location.href="https://node-backend-wheat.vercel.app/api/v1/user/auth/google/"
 
     }
 
     const handleFacebook=()=>{
-        window.location.href="http://localhost:4000/api/v1/user/auth/facebook"
+        window.location.href="https://node-backend-wheat.vercel.app/api/v1/user/auth/facebook"
     }
 
     return (
