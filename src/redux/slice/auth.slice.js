@@ -181,13 +181,15 @@ const userSlice = createSlice({
             state.user = null;
         })
 
-         builder.addCase(verifyUser.fulfilled, (state, action) => {
-            state.user =  action.payload
-        })
+
 
          builder.addCase(verifyUser.fulfilled, (state, action) => {
             state.user =  action.payload
         })
+builder.addCase(forgotPassword.fulfilled, (state, action) => {
+    state.isLoading = false;
+    state.error = null;
+});
 
 
     }
