@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useFormik } from 'formik';
 import { object, string } from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,6 +13,8 @@ function ForgotPassword(props) {
 
     const auth = useSelector((state) => state.user);
 
+    const navigate = useNavigate();
+
     const formik = useFormik({
         initialValues: {
             email: ''
@@ -24,13 +26,22 @@ function ForgotPassword(props) {
                 .required("Please enter email...")
         }),
 
-        onSubmit: (values, { resetForm }) => {
-            dispatch(forgotPassword({
-                email: values.email
-            }));
+       onSubmit: async (values, { resetForm }) => {
+    try {
+        const response = await dispatch(
+            forgotPassword({ email: values.email })
+        );
 
-            resetForm();
-        }
+        console.log("Forgot Password Response:", response);
+
+        navigate('/verifyotp');
+
+        resetForm();
+
+    } catch (error) {
+        console.log("Forgot Password Error:", error);
+    }
+}
     });
 
     const {
