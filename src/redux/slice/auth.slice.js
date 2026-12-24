@@ -121,7 +121,7 @@ export const forgotPassword = createAsyncThunk(
     'user/forgotPassword',
     async (data, { rejectWithValue }) => {
         try {
-            const response = await axioxInstance.post('user/forgotPassword')
+            const response = await axioxInstance.post('user/forgotPassword',data)
             console.log("response", response);
 
             return response?.data?.data
