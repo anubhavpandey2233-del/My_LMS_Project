@@ -138,14 +138,14 @@ const userSlice = createSlice({
     initialState,
     extraReducers: (builder) => {
         builder.addCase(registerUser.fulfilled, (state, action) => {
-           
-                state.user = action.payload
+
+            state.user = action.payload
         })
 
         builder.addCase(verifyUserOtp.fulfilled, (state, action) => {
-           
-                state.user = action.payload
-           
+
+            state.user = action.payload
+
         })
 
         builder.addCase(loginUser.pending, (state, action) => {
@@ -179,13 +179,13 @@ const userSlice = createSlice({
             state.user = null;
         })
 
-         builder.addCase(verifyUser.fulfilled, (state, action) => {
-            state.user =  action.payload
+        builder.addCase(verifyUser.fulfilled, (state, action) => {
+            state.user = action.payload
         })
-builder.addCase(forgotPassword.fulfilled, (state, action) => {
-    state.isLoading = false;
-    state.error = null;
-});
+        builder.addCase(forgotPassword.fulfilled, (state, action) => {
+            state.isLoading = false;
+            state.error = null;
+        });
 
 
     }
