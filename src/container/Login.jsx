@@ -166,7 +166,7 @@ function Login(props) {
                                                 <label className="form-check-label" htmlFor="exampleCheck1">Remember me</label>
                                             </div>
                                             <div className="text-primary-hover">
-                                                <NavLink  className="text-secondary" onClick={handleforgot}>
+                                                <NavLink to={'/forgotpassword'} className="text-secondary" >
                                                     <u>Forgot password?</u>
                                                 </NavLink>
                                             </div>
