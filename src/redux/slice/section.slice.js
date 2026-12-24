@@ -1,7 +1,8 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { BASE_URL } from "../../utills/url"
-import axios from "axios"
+import axioxInstance from "../../utills/axiosInstance"
+// import axios from "axios"
 
 const initialState = {
     isLoading: false,
@@ -14,7 +15,8 @@ export const fetchSection = createAsyncThunk(
     'section/fetchSection',
     async () => {
         try {
-            const response = await axios.get(BASE_URL + 'section/getSection')
+            // const response = await axios.get(BASE_URL + 'section/getSection')
+              const response = await axioxInstance.get('section/getSection')
             console.log("responsedata", response)
             return response.data.data
         } catch (error) {
@@ -27,7 +29,8 @@ export const fetchCatToCou = createAsyncThunk(
     'courseCat/fetchCatToCou',
     async (id) => {
         try {
-            const response = await axios.get(`${BASE_URL}section/getCatToCourse/${id}`)
+            // const response = await axios.get(`${BASE_URL}section/getCatToCourse/${id}`)
+            const response = await axioxInstance.get(`section/getCatToCourse/${id}`)
             console.log("responseresponse", response);
             return response.data.data
         } catch (error) {
@@ -43,7 +46,8 @@ export const deleteSection = createAsyncThunk(
         console.log(data)
 
         try {
-            const response = await axios.delete(`${BASE_URL}section/deleteSection/${data._id}`)
+            // const response = await axios.delete(`${BASE_URL}section/deleteSection/${data._id}`)
+            const response = await axioxInstance.delete(`section/deleteSection/${data._id}`)
             return response.data.data._id
         } catch (error) {
             console.log(error)
@@ -57,7 +61,8 @@ export const addSection = createAsyncThunk(
         console.log(data)
 
         try {
-            const response = await axios.post(BASE_URL + 'section/postSection', data)
+            // const response = await axios.post(BASE_URL + 'section/postSection', data)
+            const response = await axioxInstance.post('section/postSection', data)
             return response?.data?.data
         } catch (error) {
             console.log(error)
@@ -69,7 +74,8 @@ export const updateSection = createAsyncThunk(
     'section/updateSection',
     async (data) => {
         try {
-            const response = await axios.put(`${BASE_URL}section/updateSection/${data._id}`, data)
+            // const response = await axios.put(`${BASE_URL}section/updateSection/${data._id}`, data)
+            const response = await axioxInstance.put(`section/updateSection/${data._id}`, data)
             return response.data.data
         } catch (error) {
             console.log(error)
@@ -81,7 +87,8 @@ export const searchSection = createAsyncThunk(
     'section/searchSection',
     async (data) => {
         try {
-            const response = await axios.get(`${BASE_URL}section/searchbyname/${(data)}`)
+            // const response = await axios.get(`${BASE_URL}section/searchbyname/${(data)}`)
+             const response = await axioxInstance.get(`section/searchbyname/${(data)}`)
             return response.data.data
         } catch (error) {
             console.log(error)

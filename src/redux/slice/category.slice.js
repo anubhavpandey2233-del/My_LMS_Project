@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { BASE_URL } from "../../utills/url"
-import axios from "axios"
+import axioxInstance from "../../utills/axiosInstance";
+// import axios from "axios"
 
 const initialState = {
     isLoading: false,
@@ -12,8 +13,12 @@ export const fetchCategory = createAsyncThunk(
     'category/fetchCategory',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await axios.get(
-                BASE_URL + 'category/getAllCategory'
+            // const response = await axios.get(
+            //     BASE_URL + 'category/getAllCategory'
+            // );
+
+            const response = await axioxInstance.get(
+               'category/getAllCategory'
             );
 
             console.log("Category Response:", response.data);
@@ -38,7 +43,8 @@ export const deleteCategory = createAsyncThunk(
 
         try {
 
-            const response = await axios.delete(`${BASE_URL}category/deleteCategory/${data._id}`)
+            // const response = await axios.delete(`${BASE_URL}category/deleteCategory/${data._id}`)
+            const response = await axioxInstance.delete(`category/deleteCategory/${data._id}`)
 
             // const response = await fetch(`${BASE_URL}category/deleteCategory/${data._id}`, {
             //     method: "DELETE"
@@ -78,7 +84,8 @@ export const addCategory = createAsyncThunk(
 
         try {
 
-            const response = await axios.post(BASE_URL + 'category/postCategory', formData)
+            // const response = await axios.post(BASE_URL + 'category/postCategory', formData)
+             const response = await axioxInstance.post('category/postCategory', formData)
 
             // const response = await fetch(BASE_URL + 'category/postCategory', {
             //     method: "POST",
@@ -101,9 +108,9 @@ export const updateCategory = createAsyncThunk(
     'category/updateCategory',
     async (data) => {
 
-        console.log("datadatadata",data);
-        console.log("category_img",data?.category_img);
-        
+        console.log("datadatadata", data);
+        console.log("category_img", data?.category_img);
+
         try {
 
             const formData = new FormData()
@@ -112,8 +119,8 @@ export const updateCategory = createAsyncThunk(
             formData.append("description", data.description)
             formData.append("category_img", data?.category_img)
 
-          
-            const response = await axios.put(`${BASE_URL}category/updateCategory/${data._id}`, formData)
+
+            const response = await axioxInstance.put(`category/updateCategory/${data._id}`, formData)
 
             return response.data
 
@@ -129,7 +136,7 @@ export const searchCategory = createAsyncThunk(
     'category/searchCategory',
     async (data) => {
 
-        const response = await axios(`${BASE_URL}category/searchbyname/${data}`)
+        const response = await axioxInstance(`category/searchbyname/${data}`)
 
         // const response = await fetch(`${BASE_URL}category/searchbyname/${data}`)
 
@@ -146,49 +153,49 @@ const categorySlice = createSlice({
     initialState,
     extraReducers: (builder) => {
 
-    builder
-        .addCase(fetchCategory.pending, (state) => {
-            state.isLoading = true;
-            state.error = null;
-        })
+        builder
+            .addCase(fetchCategory.pending, (state) => {
+                state.isLoading = true;
+                state.error = null;
+            })
 
-        .addCase(fetchCategory.fulfilled, (state, action) => {
-            state.isLoading = false;
-            state.category = action.payload || [];
-        })
+            .addCase(fetchCategory.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.category = action.payload || [];
+            })
 
-        .addCase(fetchCategory.rejected, (state, action) => {
-            state.isLoading = false;
-            state.error = action.payload || action.error.message;
-            state.category = [];
-        })
+            .addCase(fetchCategory.rejected, (state, action) => {
+                state.isLoading = false;
+                state.error = action.payload || action.error.message;
+                state.category = [];
+            })
 
-        .addCase(deleteCategory.fulfilled, (state, action) => {
-            state.category = state.category.filter(
-                (v) => v._id !== action.payload
-            );
-        })
+            .addCase(deleteCategory.fulfilled, (state, action) => {
+                state.category = state.category.filter(
+                    (v) => v._id !== action.payload
+                );
+            })
 
-        .addCase(addCategory.fulfilled, (state, action) => {
-            if (action.payload) {
-                state.category.push(action.payload);
-            }
-        })
+            .addCase(addCategory.fulfilled, (state, action) => {
+                if (action.payload) {
+                    state.category.push(action.payload);
+                }
+            })
 
-        .addCase(updateCategory.fulfilled, (state, action) => {
-            const index = state.category.findIndex(
-                (v) => v._id === action.payload?._id
-            );
+            .addCase(updateCategory.fulfilled, (state, action) => {
+                const index = state.category.findIndex(
+                    (v) => v._id === action.payload?._id
+                );
 
-            if (index !== -1) {
-                state.category[index] = action.payload;
-            }
-        })
+                if (index !== -1) {
+                    state.category[index] = action.payload;
+                }
+            })
 
-        .addCase(searchCategory.fulfilled, (state, action) => {
-            state.category = action.payload?.data || [];
-        });
-}
+            .addCase(searchCategory.fulfilled, (state, action) => {
+                state.category = action.payload?.data || [];
+            });
+    }
 })
 
 export default categorySlice.reducer;

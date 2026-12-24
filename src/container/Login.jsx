@@ -43,6 +43,15 @@ function Login(props) {
         return <Spinner/>
     }
 
+    const handleGoogle=()=>{
+
+        window.location.href="http://localhost:4000/api/v1/user/auth/google/"
+
+    }
+
+    const handleFacebook=()=>{
+        window.location.href="http://localhost:4000/api/v1/user/auth/facebook"
+    }
 
     return (
         <main>
@@ -181,11 +190,11 @@ function Login(props) {
                                         </div>
                                         {/* Social btn */}
                                         <div className="col-xxl-6 d-grid">
-                                            <a href="#" className="btn bg-google mb-2 mb-xxl-0"><i className="fab fa-fw fa-google text-white me-2" />Login with Google</a>
+                                            <a href="#" className="btn bg-google mb-2 mb-xxl-0" onClick={handleGoogle}><i className="fab fa-fw fa-google text-white me-2" />Login with Google</a>
                                         </div>
                                         {/* Social btn */}
                                         <div className="col-xxl-6 d-grid">
-                                            <a href="#" className="btn bg-facebook mb-0"><i className="fab fa-fw fa-facebook-f me-2" />Login with Facebook</a>
+                                            <a href="#" className="btn bg-facebook mb-0" onClick={handleFacebook}><i className="fab fa-fw fa-facebook-f me-2" />Login with Facebook</a>
                                         </div>
                                     </div>
                                     {/* Sign up link */}

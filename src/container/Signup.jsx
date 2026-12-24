@@ -1,7 +1,7 @@
 import { useFormik } from 'formik';
 import React from 'react';
 import { number, object, string } from 'yup';
-import { continueWithGoogle, registerUser } from '../redux/slice/auth.slice';
+import { registerUser } from '../redux/slice/auth.slice';
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router';
 
@@ -10,7 +10,7 @@ function Signup(props) {
 
     const dispatch = useDispatch()
 
-    const navigate=useNavigate()
+    const navigate = useNavigate()
 
     let userSchema = object({
         name: string().required("Please enter name..."),
@@ -30,11 +30,11 @@ function Signup(props) {
         onSubmit: (values, { resetForm }) => {
             console.log(values);
 
-            localStorage.setItem("userEmail",values.email)
+            localStorage.setItem("userEmail", values.email)
 
             dispatch(registerUser(values));
 
-          navigate("/verifyotp")
+            navigate("/verifyotp")
 
             resetForm()
 
@@ -43,10 +43,7 @@ function Signup(props) {
 
     const { handleSubmit, touched, handleChange, handleBlur, errors, setValues, setFieldValue, values, setFieldTouched } = formik
 
-    const handleGoogle=()=>{
-        dispatch(continueWithGoogle())
-    }
-
+   
     return (
         <main>
             <section className="p-0 d-flex align-items-center position-relative overflow-hidden">
@@ -108,10 +105,10 @@ function Signup(props) {
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
-                                                   
+
                                                 />
-                                               
-                                                <span style={{color:'red'}}>{errors.name && touched.name ? errors.name : ''}</span>
+
+                                                <span style={{ color: 'red' }}>{errors.name && touched.name ? errors.name : ''}</span>
                                             </div>
                                         </div>
 
@@ -134,9 +131,9 @@ function Signup(props) {
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
-                                                    
+
                                                 />
-                                                <span style={{color:'red'}}>{errors.email && touched.email ? errors.email : ''}</span>
+                                                <span style={{ color: 'red' }}>{errors.email && touched.email ? errors.email : ''}</span>
                                             </div>
                                         </div>
                                         {/* Password */}
@@ -161,9 +158,9 @@ function Signup(props) {
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
-                                                   
+
                                                 />
-                                                 <span style={{color:'red'}}>{errors.password && touched.password ? errors.password : ''}</span>
+                                                <span style={{ color: 'red' }}>{errors.password && touched.password ? errors.password : ''}</span>
 
                                             </div>
                                         </div>
@@ -187,9 +184,9 @@ function Signup(props) {
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
-                                                   
+
                                                 />
-                                                <span style={{color:'red'}}>{errors.number && touched.number ? errors.number : ''}</span>
+                                                <span style={{ color: 'red' }}>{errors.number && touched.number ? errors.number : ''}</span>
                                             </div>
                                         </div>
                                         {/* Check box */}
@@ -202,7 +199,7 @@ function Signup(props) {
                                         {/* Button */}
                                         <div className="align-items-center mt-0">
                                             <div className="d-grid">
-                                                <button className="btn btn-primary mb-0"  type="submit">Sign Up</button>
+                                                <button className="btn btn-primary mb-0" type="submit">Sign Up</button>
                                             </div>
                                         </div>
                                     </form>
@@ -216,7 +213,7 @@ function Signup(props) {
                                         </div>
                                         {/* Social btn */}
                                         <div className="col-xxl-6 d-grid">
-                                            <button onClick={handleGoogle} href="#" className="btn bg-google mb-2 mb-xxl-0"><i className="fab fa-fw fa-google text-white me-2" />Signup with Google</button>
+                                            <button href="#" className="btn bg-google mb-2 mb-xxl-0"><i className="fab fa-fw fa-google text-white me-2" />Signup with Google</button>
                                         </div>
                                         {/* Social btn */}
                                         <div className="col-xxl-6 d-grid">
@@ -225,7 +222,7 @@ function Signup(props) {
                                     </div>
                                     {/* Sign up link */}
                                     <div className="mt-4 text-center">
-                                        <span >Already have an account?<Link onClick={()=>navigate("/login")} href="sign-in.html"> Sign in here</Link></span>
+                                        <span >Already have an account?<Link onClick={() => navigate("/login")} href="sign-in.html"> Sign in here</Link></span>
                                     </div>
                                 </div>
                             </div>

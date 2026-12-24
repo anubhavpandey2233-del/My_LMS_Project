@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 import { BASE_URL } from "../../utills/url";
 import { setAlert } from "./alert.slice";
+import axioxInstance from "../../utills/axiosInstance";
 
 const initialState = {
     isLoading: false,
@@ -17,7 +17,7 @@ export const registerUser = createAsyncThunk(
         console.log("data", data);
 
         try {
-            const response = await axios.post(BASE_URL + 'user/register', data)
+            const response = await axioxInstance.post('user/register', data)
             console.log("response", response);
 
             if (response?.data) {
@@ -41,7 +41,7 @@ export const verifyUserOtp = createAsyncThunk(
         console.log("data", data);
 
         try {
-            const response = await axios.post(BASE_URL + 'user/verifyOtp', data)
+            const response = await axioxInstance.post('user/verifyOtp', data)
             console.log("response", response);
 
             return response?.data
@@ -58,7 +58,7 @@ export const loginUser = createAsyncThunk(
         console.log("data", data);
 
         try {
-            const response = await axios.post(BASE_URL + 'user/login', data, { withCredentials: true })
+            const response = await axioxInstance.post('user/login', data)
             console.log("response", response);
 
             if (response?.data) {
@@ -84,7 +84,7 @@ export const logout = createAsyncThunk(
     'user/logout',
     async (_, { dispatch }) => {
         try {
-            const response = await axios.post(BASE_URL + 'user/logout', {}, { withCredentials: true })
+            const response = await axioxInstance.post('user/logout',)
 
             if (response?.data) {
 
@@ -101,28 +101,12 @@ export const logout = createAsyncThunk(
 )
 
 
-export const continueWithGoogle = createAsyncThunk(
-    'user/continueWithGoogle',
-    async () => {
-        try {
-            const response = await axios.get(BASE_URL + 'user/auth/google')
-            console.log("response", response);
-
-            return response?.data?.data
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-)
-
 
 export const verifyUser = createAsyncThunk(
     'user/verifyUser',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await axios.post(BASE_URL + 'user/verifyUser', {}, { withCredentials: true }
-            )
+            const response = await axioxInstance.post('user/verifyUser')
             console.log("response", response);
 
             return response?.data?.data
@@ -131,6 +115,7 @@ export const verifyUser = createAsyncThunk(
         }
     }
 )
+
 
 const userSlice = createSlice({
     name: 'user',
@@ -175,21 +160,12 @@ const userSlice = createSlice({
 
         })
 
-        builder.addCase(continueWithGoogle.fulfilled, (state, action) => {
-            state.user = action.payload;
-        })
+       
 
         builder.addCase(logout.fulfilled, (state, action) => {
             state.user = null;
         })
 
-        builder.addCase(verifyUser.fulfilled, (state, action) => {
-            state.user = action.payload;
-        });
-
-        builder.addCase(verifyUser.rejected, (state) => {
-            state.user = null;
-        });
 
     }
 })
