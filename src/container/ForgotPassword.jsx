@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router';
+import VerifyOTP from './VerifyOTP';
 
 function ForgotPassword(props) {
     return (
@@ -50,7 +52,7 @@ function ForgotPassword(props) {
                                         {/* Button */}
                                         <div className="align-items-center">
                                             <div className="d-grid">
-                                                <button className="btn btn-primary mb-0" type="button">Reset password</button>
+                                                <Link to={VerifyOTP} className="btn btn-primary mb-0" type="button">Reset password</Link>
                                             </div>
                                         </div>
                                     </form>
