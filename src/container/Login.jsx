@@ -5,6 +5,7 @@ import { loginUser } from '../redux/slice/auth.slice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router';
 import Spinner from './spinner/Spinner';
+import { BASE_URL } from '../utills/url';
 
 function Login(props) {
 
@@ -44,11 +45,11 @@ function Login(props) {
     }
 
     const handleGoogle = () => {
-        window.location.href = "https://node-backend-wheat.vercel.app/api/v1/user/auth/google/"
+        window.location.href = BASE_URL + "user/auth/google/"
     }
 
     const handleFacebook = () => {
-        window.location.href = "https://node-backend-wheat.vercel.app/api/v1/user/auth/facebook"
+        window.location.href = BASE_URL + "user/auth/facebook"
     }
 
     return (
