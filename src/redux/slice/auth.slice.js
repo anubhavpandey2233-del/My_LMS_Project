@@ -118,7 +118,7 @@ export const verifyUser = createAsyncThunk(
 
 
 export const forgotPassword = createAsyncThunk(
-    'user/verifyUser',
+    'user/forgotPassword',
     async (_, { rejectWithValue }) => {
         try {
             const response = await axioxInstance.post('user/forgotPassword')
@@ -175,13 +175,9 @@ const userSlice = createSlice({
 
         })
 
-
-
         builder.addCase(logout.fulfilled, (state, action) => {
             state.user = null;
         })
-
-
 
          builder.addCase(verifyUser.fulfilled, (state, action) => {
             state.user =  action.payload
