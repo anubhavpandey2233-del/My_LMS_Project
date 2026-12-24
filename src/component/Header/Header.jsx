@@ -227,27 +227,30 @@ function Header(props) {
                         </div>
                         {/* Nav Search END */}
                     </div>
-                    {/* Main navbar END */}
-                    {/* Profile START */}
 
                     {user ? (
-                                <li>
-                                    <button
-                                        className="dropdown-item bg-danger-soft-hover"
-                                        onClick={handleLogout}
-                                    >
-                                        <i className="bi bi-power fa-fw me-2" />
-                                        Sign Out
-                                    </button>
-                                </li>
-                            ) : (
-                                <li>
-                                    <Link to="/login" className="dropdown-item">
-                                        <i className="bi bi-box-arrow-in-right fa-fw me-2" />
-                                        Login
-                                    </Link>
-                                </li>
-                            )}
+                        <li>
+                            <button
+                                className="dropdown-item bg-danger-soft-hover"
+                                onClick={handleLogout}
+                            >
+                                <i className="bi bi-power fa-fw me-2" />
+                                Sign Out
+                            </button>
+                        </li>
+                    ) : (
+                        <li>
+                            <Link to="/login" className="dropdown-item">
+                                <i className="bi bi-box-arrow-in-right fa-fw me-2" />
+                                Login
+                            </Link>
+                        </li>
+                    )}
+
+
+
+                    {/* Main navbar END */}
+                    {/* Profile START */}
                     <div className="dropdown ms-1 ms-lg-0">
                         <a className="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
                             <img className="avatar-img rounded-circle" src="assets/images/avatar/01.jpg" alt="avatar" />
@@ -274,7 +277,24 @@ function Header(props) {
 
 
 
-                            
+                            {/* {user ? (
+                                <li>
+                                    <button
+                                        className="dropdown-item bg-danger-soft-hover"
+                                        onClick={handleLogout}
+                                    >
+                                        <i className="bi bi-power fa-fw me-2" />
+                                        Sign Out
+                                    </button>
+                                </li>
+                            ) : (
+                                <li>
+                                    <Link to="/login" className="dropdown-item">
+                                        <i className="bi bi-box-arrow-in-right fa-fw me-2" />
+                                        Login
+                                    </Link>
+                                </li>
+                            )} */}
                             <li> <hr className="dropdown-divider" /></li>
                             {/* Dark mode switch START */}
                             <li>
