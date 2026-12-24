@@ -53,7 +53,7 @@ function Login(props) {
     }
 
     const handleforgot=()=>{
-        dispatch(forgotPassword())
+        dispatch(forgotPassword({email:values.email}))
     }
 
     return (
