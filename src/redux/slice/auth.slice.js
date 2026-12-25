@@ -159,7 +159,8 @@ const userSlice = createSlice({
 
         builder.addCase(verifyUserOtp.fulfilled, (state, action) => {
 
-            state.user = action.payload
+             state.isLoading = false;
+            state.error = null;
 
         })
 
@@ -204,7 +205,6 @@ const userSlice = createSlice({
 
         builder.addCase(changePassword.fulfilled, (state, action) => {
             state.isLoading = false;
-            state.user = action.payload
             state.error = null;
         });
 

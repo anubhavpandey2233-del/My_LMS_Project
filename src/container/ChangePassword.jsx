@@ -13,22 +13,35 @@ function ChangePassword(props) {
     const navigate = useNavigate()
 
     let userSchema = object({
-        newpassword: string().required("Please enter email..."),
-        cpassword: string().required("Please enter password...")
+        password: string().required("Please enter email..."),
+        confirm_password: string().required("Please enter password...")
     })
+
+    const auth = useSelector((state) => state.user)
+    // console.log("authauthauthauth", auth);
 
     const formik = useFormik({
         initialValues: {
-            newpassword: '',
-            cpassword: ''
+            password: '',
+            confirm_password: ''
         },
         validationSchema: userSchema,
         onSubmit: (values, { resetForm }) => {
             console.log(values);
 
+            const useremail = localStorage.getItem("forgotEmail")
+            console.log("email", useremail);
 
-            dispatch(changePassword(values));
+            console.log("values", values);
+
+            dispatch(changePassword({
+                email: useremail,
+                password: values.password,
+                confirm_password: values.confirm_password
+            }));
             resetForm()
+
+          
 
             navigate("/login")
 
@@ -37,9 +50,6 @@ function ChangePassword(props) {
 
     const { handleSubmit, touched, handleChange, handleBlur, errors, setValues, setFieldValue, values, setFieldTouched } = formik
 
-
-    const auth = useSelector((state) => state.user)
-    console.log("authauthauthauth", auth.error);
 
 
 
@@ -102,22 +112,22 @@ function ChangePassword(props) {
                                                 <span className="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i className="bi bi-envelope-fill" /></span>
 
                                                 <input
-                                                    error={errors.newpassword && touched.newpassword}
+                                                    error={errors.password && touched.password}
                                                     margin="normal"
-                                                    type="newpassword"
+                                                    type="password"
                                                     className="form-control border-0 bg-light rounded-end ps-1"
                                                     placeholder="E-mail"
                                                     id="name exampleInputPass1"
-                                                    name="newpassword"
-                                                    label="newpassword"
-                                                    value={values.newpassword}
+                                                    name="password"
+                                                    label="password"
+                                                    value={values.password}
                                                     fullWidth
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
 
                                                 />
-                                                <span style={{ color: 'red' }}>{errors.newpassword && touched.newpassword ? errors.newpassword : ''}</span>
+                                                <span style={{ color: 'red' }}>{errors.password && touched.password ? errors.password : ''}</span>
                                             </div>
                                         </div>
                                         {/* Password */}
@@ -129,22 +139,22 @@ function ChangePassword(props) {
 
                                                 <input
 
-                                                    error={errors.cpassword && touched.cpassword}
+                                                    error={errors.confirm_password && touched.confirm_password}
                                                     margin="normal"
-                                                    type="cpassword"
+                                                    type="password"
                                                     className="form-control border-0 bg-light rounded-end ps-1"
                                                     placeholder="*********"
-                                                    id="name inputcpassword5"
-                                                    name="cpassword"
+                                                    id="nameinputconfirm_password5"
+                                                    name="confirm_password"
                                                     label="Confirm Password"
-                                                    value={values.cpassword}
+                                                    value={values.confirm_password}
                                                     fullWidth
                                                     onChange={handleChange}
                                                     onBlur={handleBlur}
                                                     variant="standard"
 
                                                 />
-                                                <span style={{ color: 'red' }}>{errors.cpassword && touched.cpassword ? errors.cpassword : ''}</span>
+                                                <span style={{ color: 'red' }}>{errors.confirm_password && touched.confirm_password ? errors.confirm_password : ''}</span>
 
                                             </div>
                                         </div>

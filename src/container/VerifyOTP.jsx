@@ -1,6 +1,6 @@
 import { useFormik } from 'formik';
 import React from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { number, object } from 'yup';
 import { registerUser, verifyUserOtp } from '../redux/slice/auth.slice';
 import { useNavigate } from 'react-router';
@@ -8,14 +8,16 @@ import { useNavigate } from 'react-router';
 function VerifyOTP(props) {
 
     const dispatch = useDispatch()
-    const navigate=useNavigate()
+    const navigate = useNavigate()
 
     let userSchema = object({
         otp: number().required("Please enter otp...")
     })
 
-    const useremail = localStorage.getItem("userEmail")
-    console.log("email", useremail);
+    const auth = useSelector((state) => state.user)
+    console.log("authauthauthauth", auth);
+
+
 
     const formik = useFormik({
         initialValues: {
@@ -26,14 +28,32 @@ function VerifyOTP(props) {
 
             console.log(values);
 
-            dispatch(verifyUserOtp({
-                email:useremail,
-                otp: values.otp
-            }))
+            const useremail = localStorage.getItem("userEmail")
+            console.log("email", useremail);
+
+            const forgotEmail = localStorage.getItem("forgotEmail")
+            console.log("email", useremail);
+
+            if (auth?.user) {
+                dispatch(verifyUserOtp({
+                    email: useremail,
+                    otp: values.otp
+                }))
+            } else {
+                dispatch(verifyUserOtp({
+                    email: forgotEmail,
+                    otp: values.otp
+                }))
+            }
 
             resetForm()
 
-            navigate("/changepassword")
+            if (auth?.user?.isforgot != true) {
+                navigate("/login")
+            } else {
+                navigate("/changepassword")
+            }
+
 
         },
     });

@@ -26,22 +26,25 @@ function ForgotPassword(props) {
                 .required("Please enter email...")
         }),
 
-       onSubmit: async (values, { resetForm }) => {
-    try {
-        const response = await dispatch(
-            forgotPassword({ email: values.email })
-        );
+        onSubmit: async (values, { resetForm }) => {
+            try {
 
-        console.log("Forgot Password Response:", response);
+                localStorage.setItem("forgotEmail", values.email)
 
-        navigate('/verifyotp');
+                const response = await dispatch(
+                    forgotPassword({ email: values.email })
+                );
 
-        resetForm();
+                console.log("Forgot Password Response:", response);
 
-    } catch (error) {
-        console.log("Forgot Password Error:", error);
-    }
-}
+                navigate('/verifyotp');
+
+                resetForm();
+
+            } catch (error) {
+                console.log("Forgot Password Error:", error);
+            }
+        }
     });
 
     const {
