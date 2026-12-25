@@ -131,6 +131,21 @@ export const forgotPassword = createAsyncThunk(
     }
 )
 
+export const changePassword = createAsyncThunk(
+    'user/changePassword',
+    async (data, { rejectWithValue }) => {
+        try {
+            const response = await axioxInstance.post('user/changePassword',data)
+            console.log("response", response);
+
+            return response?.data?.data
+        } catch (error) {
+            console.log(error);
+        }
+    }
+)
+
+
 
 
 const userSlice = createSlice({
@@ -184,6 +199,12 @@ const userSlice = createSlice({
         })
         builder.addCase(forgotPassword.fulfilled, (state, action) => {
             state.isLoading = false;
+            state.error = null;
+        });
+
+        builder.addCase(changePassword.fulfilled, (state, action) => {
+            state.isLoading = false;
+            state.user = action.payload
             state.error = null;
         });
 
