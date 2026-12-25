@@ -86,10 +86,17 @@ function CourseDetail() {
 
     console.log("playVideo", playVideo, vid);
 
+    const user=useSelector((state)=>state.user)
+    console.log("user...................",user);
+    
+    const _id=user?.user?._id
+    console.log("idididid....",_id);
+    
+
     const handleAddToCart = () => (
         dispatch(addCartItem(
             {
-                user_id: "6b0d44e5907d0677828caa3d",
+                user_id: _id,
                 items: {
                     course_id: selectedCourse?._id,
                     price: selectedCourse?.fees

@@ -48,7 +48,7 @@ function Cart(props) {
         try {
 
 
-            
+
             const orderRes = await createOrder({
                 amount: total,
                 currency: "INR",
@@ -121,15 +121,36 @@ function Cart(props) {
     // ------------------------------------------------------------Payment-------------------------------------------------------------
     const dispatch = useDispatch()
 
+    const user = useSelector((state) => state.user)
+    console.log("user...................", user);
+
+    const _id = user?.user?._id
+    console.log("idididid....", _id);
+
     useEffect(() => {
         dispatch(fetchCart())
-        dispatch(fetchLoginUserCart('6b0d44e5907d0677828caa3d'))
+
+        if (_id) {
+            dispatch(fetchLoginUserCart(_id))
+        }
+
         dispatch(fetchCategory());
 
-    }, [dispatch]);
+    }, [_id, dispatch]);
 
 
+    const handleDelete = async (cartId) => {
+        try {
+            await dispatch(deleteCart({
+                cartId,
+                userId: _id
+            }));
 
+
+        } catch (error) {
+            console.log("Delete failed:", error);
+        }
+    };
 
     const originalPrice = cartData?.cart?.items?.reduce((accum, i) => (accum + i.price), 0)
     console.log("originalPrice", originalPrice);
@@ -221,7 +242,12 @@ Page content START */}
 
                                                             <td>
 
-                                                                <button className="btn btn-sm btn-danger-soft px-2 mb-0" onClick={() => dispatch(deleteCart(v._id))}><i className="fas fa-fw fa-times" /></button>
+                                                                <button
+                                                                    className="btn btn-sm btn-danger-soft px-2 mb-0"
+                                                                    onClick={() => handleDelete(v._id)}
+                                                                >
+                                                                    <i className="fas fa-fw fa-times" />
+                                                                </button>
 
                                                             </td>
 
@@ -229,9 +255,6 @@ Page content START */}
                                                     )
                                                 })
                                             }
-
-
-
                                         </tbody>
                                     </table>
                                 </div>

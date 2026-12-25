@@ -64,24 +64,25 @@ export const addCartItem = createAsyncThunk(
 
 export const deleteCart = createAsyncThunk(
     'cart/deleteCart',
-    async (_id) => {
-
-        console.log(_id);
-
+    async ({ cartId, userId }, { rejectWithValue }) => {
         try {
+            const response = await axios.delete(
+                `${BASE_URL}cart/deleteCart/${cartId}`,
+                {
+                    data: { user_id: userId }
+                }
+            );
 
-            const response = await axios.delete(`${BASE_URL}cart/deleteCart/${_id}`, { data: { user_id: '6b0d44e5907d0677828caa3d' } })
+            console.log("Delete Response:", response.data);
 
-            console.log("delete cart", response);
+            return response.data.data;
 
-            return response.data.data._id
         } catch (error) {
-            console.log(error);
-
+            console.log("Delete Error:", error.response?.data || error.message);
+            return rejectWithValue(error.response?.data || error.message);
         }
-
     }
-)
+);
 
 
 
@@ -99,7 +100,7 @@ const cartSlice = createSlice({
             state.cart.push(action.payload)
         })
         builder.addCase(deleteCart.fulfilled, (state, action) => {
-            state.cart = state.cart.filter((v) => v._id !== action.payload)
+             state.cart = action.payload;
         })
     }
 })

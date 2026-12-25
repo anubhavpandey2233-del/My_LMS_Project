@@ -64,45 +64,33 @@ export const deleteCategory = createAsyncThunk(
 export const addCategory = createAsyncThunk(
     'category/addCategory',
     async (data) => {
-        console.log(data);
+        console.log("Category Data:", data);
 
-        const formData = new FormData()
-        formData.append("name", data.name)
-        formData.append("category_id", data.category_id)
-        formData.append("description", data.description)
+        const formData = new FormData();
 
+        formData.append("name", data.name);
+        formData.append("category_id", data.category_id);
+        formData.append("description", data.description);
 
-        for (let i = 0; i < data?.category_img?.length; i++) {
-            formData.append("category_img", data?.category_img[i])
-
-            console.log("data?.category_img[i]data?.category_img[i]data?.category_img[i]", data?.category_img[i]);
-
+        if (data.category_img) {
+            formData.append("category_img", data.category_img);
         }
-
-        console.log("data.category_imgdata.category_imgdata.category_img", data.category_img);
-
 
         try {
+            const response = await axioxInstance.post(
+                'category/postCategory',
+                formData
+            );
 
-            // const response = await axios.post(BASE_URL + 'category/postCategory', formData)
-             const response = await axioxInstance.post('category/postCategory', formData)
+            console.log("Add Category Response:", response.data);
 
-            // const response = await fetch(BASE_URL + 'category/postCategory', {
-            //     method: "POST",
-            //     body: formData,
+            return response.data.data;
 
-            // })
-            // const addData = await response.json()
-            // return addData.data
-
-            return response?.data?.data
         } catch (error) {
-            console.log(error);
+            console.log("Add Category Error:", error.response?.data || error.message);
         }
-
-
     }
-)
+);
 
 export const updateCategory = createAsyncThunk(
     'category/updateCategory',
@@ -177,9 +165,8 @@ const categorySlice = createSlice({
             })
 
             .addCase(addCategory.fulfilled, (state, action) => {
-                if (action.payload) {
-                    state.category.push(action.payload);
-                }
+                   state.cart = action.payload;
+
             })
 
             .addCase(updateCategory.fulfilled, (state, action) => {
