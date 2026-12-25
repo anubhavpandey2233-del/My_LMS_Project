@@ -4,10 +4,12 @@ import React from 'react';
 import { object, string } from 'yup';
 import { BASE_URL } from '../utills/url';
 import { changePassword } from '../redux/slice/auth.slice';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 function ChangePassword(props) {
 
-    const dispatch = useDispatch()
+    const dispatch = useDispatchh()
     const navigate = useNavigate()
 
     let userSchema = object({
