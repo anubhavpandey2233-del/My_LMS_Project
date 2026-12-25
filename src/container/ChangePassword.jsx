@@ -37,9 +37,11 @@ function ChangePassword(props) {
 
     const { handleSubmit, touched, handleChange, handleBlur, errors, setValues, setFieldValue, values, setFieldTouched } = formik
 
-   
 
-   
+    const auth = useSelector((state) => state.user)
+    console.log("authauthauthauth", auth.error);
+
+
 
     return (
         <main>
@@ -147,7 +149,7 @@ function ChangePassword(props) {
                                             </div>
                                         </div>
                                         {/* Check box */}
-                                        
+
                                         {/* Button */}
                                         <div className="align-items-center mt-0">
                                             <div className="d-grid">
@@ -156,8 +158,8 @@ function ChangePassword(props) {
                                         </div>
                                     </form>
                                     {/* Form END */}
-                                    
-                                   
+
+
                                 </div>
                             </div> {/* Row END */}
                         </div>
