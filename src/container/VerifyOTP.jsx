@@ -33,7 +33,7 @@ function VerifyOTP(props) {
 
             resetForm()
 
-            navigate("/login")
+            navigate("/changepassword")
 
         },
     });
