@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 
 function ChangePassword(props) {
 
-    const dispatch = useDispatchh()
+    const dispatch = useDispatch()
     const navigate = useNavigate()
 
     let userSchema = object({
